@@ -1,0 +1,150 @@
+@font-face{font-family:Manrope;src:url(Manrope.ttf)}
+*{box-sizing:border-box}
+:root{--ink:#221f31;--line:2.5px solid var(--ink);--shadow:4px 5px 0 var(--ink);--yellow:#ffda50;--side:clamp(218px,17vw,275px);--pad:clamp(24px,3.3vw,72px)}
+body{margin:0 0 0 var(--side);font:700 16px Manrope,Arial,sans-serif;background:#f8f6ed;color:var(--ink)}
+button{cursor:pointer;border:none;background:none;color:inherit;font:inherit;font-weight:800;transition:transform .18s,background .2s,box-shadow .2s;padding:0}
+button:hover{transform:translateY(-3px)}
+button:active{transform:translateY(2px)}
+.pic{width:26px;height:26px;vertical-align:middle}
+aside,header,nav button,#logo,header button,.heading,.progress,.week,.row,.preview{display:flex;align-items:center;gap:12px}
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);background:#fffef9;border-right:var(--line);flex-direction:column;align-items:stretch;padding:24px 18px;z-index:5;overflow:auto}
+#logo{font-size:clamp(22px,1.8vw,32px);letter-spacing:-1.6px;font-weight:800;justify-content:center;gap:6px}
+#logo svg{width:38px;height:38px}
+nav{margin:32px 0}
+nav button{width:100%;padding:14px 12px;border:2px solid transparent;border-radius:13px;margin:6px 0;text-align:left}
+nav svg{width:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+nav button:hover,.option:hover{background:#eee9ff}
+nav button.active,.primary{background:var(--yellow);border:var(--line);box-shadow:3px 4px var(--ink)}
+#gift{margin-top:auto;text-align:center;padding:24px 0 6px}
+#gift button{background:#e2d5ff;border:var(--line);border-radius:16px;width:100%;padding:0 0 16px;box-shadow:3px 4px}
+#gift svg{display:block;width:72px;height:60px;margin:-28px auto 8px;animation:bob 3s infinite}
+header{height:82px;padding:0 var(--pad);position:sticky;top:0;z-index:4;background:#fffef8dc;backdrop-filter:blur(14px);border-bottom:2px solid;gap:2vw}
+header button{gap:8px}
+header .profile{margin-right:auto;font-size:19px}
+.profile svg{width:40px;height:44px}
+small,.select{font-size:14px;font-weight:800}
+.profile small,.quest small{background:#dfd3ff;border-radius:9px;padding:5px 10px}
+main{padding:28px var(--pad) 60px;animation:show .3s}
+.heading{justify-content:space-between;margin-bottom:24px}
+h1,h2{margin:0;font-size:clamp(36px,3.4vw,60px);letter-spacing:-.055em;font-weight:800;line-height:1.15}
+h2{font-size:clamp(24px,2.1vw,38px);margin:14px 0}
+.select,.option{padding:10px 15px;background:white;border:2px solid;border-radius:12px;box-shadow:2px 3px}
+.map,article,dialog,.grid button{background:#fffef9;border:var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.scroll{overflow:auto;scrollbar-width:thin}
+.scene{position:relative;min-width:824px;isolation:isolate}
+canvas{display:block;width:100%;image-rendering:pixelated}
+.pin,.scene b{position:absolute;transform:translate(-50%,-50%)}
+.pin button{display:grid;place-items:center;width:clamp(40px,3.6vw,65px);aspect-ratio:1;border-radius:50%;border:3px solid;box-shadow:0 4px,0 0 0 3px #fffce5;background:#50e797;font:bold 24px Arial}
+.pin span{position:absolute;top:calc(100% + 10px);white-space:nowrap;background:#fffef4;border:2px solid;border-radius:9px;box-shadow:0 2px;padding:4px 9px;font:800 clamp(12px,1vw,18px) Manrope}
+.pin{display:flex;justify-content:center}
+.pin button{position:relative}
+.pin span{left:50%;transform:translateX(-50%)}
+.locked button{background:#b3b0c1}
+.locked svg{width:48%}
+.here button{background:var(--yellow);width:clamp(50px,4.2vw,72px);box-shadow:0 4px,0 0 0 6px #fff,0 0 0 12px #fff17c99}
+.here span{background:var(--yellow);font-size:16px}
+.here .avatar{position:absolute;bottom:115%;width:150%;height:160%;animation:bob 2s infinite;pointer-events:none}
+.scene b{background:#ffffdf;width:18px;height:23px;clip-path:polygon(40% 0,60% 0,60% 30%,100% 42%,100% 58%,60% 67%,60% 100%,40% 100%,40% 67%,0 58%,0 42%,40% 32%);animation:shine 1.8s infinite}
+.row{align-items:stretch;margin-top:26px;gap:24px}
+article,.grid button{padding:clamp(20px,2vw,40px)}
+.quest{flex:1}
+.progress{margin:18px 0}
+.bar{height:15px;background:#eeeaf6;border:2px solid;border-radius:8px;overflow:hidden;flex:1}
+.bar i,.week i{display:block;background:#9c79ff;height:100%;animation:grow .65s;transform-origin:left}
+.primary{padding:13px 20px;border-radius:13px}
+.series{width:40%;background:var(--ink);color:white;box-shadow:4px 5px #9582be}
+.series svg{float:right;width:54px;height:62px}
+.series h2{font-size:40px;margin:4px 0 16px}
+.week{align-items:end;text-align:center;font-size:13px}
+.week div{flex:1}
+.week i{background:#bef05f;margin-bottom:7px;border-radius:6px 6px 2px 2px}
+.week div:last-child i{background:#ff8268}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;text-align:center}
+.grid button:hover{background:#ffefaf}
+.grid .pic:first-child,.preview svg,dialog>.pic,.center svg{width:85px;height:85px}
+.preview{margin-bottom:24px;background:#d9ceff}
+.skin1{--cloth:#e93b66;--shade:#912346}
+.skin2{--cloth:#2ad5c1;--shade:#167b87}
+.skin3{--cloth:#ffc837;--shade:#d96521}
+.pic [fill="#9862ff"]{fill:var(--cloth,#9862ff)}
+.pic [fill="#5434ae"]{fill:var(--shade,#5434ae)}
+dialog{color:inherit;width:min(94%,560px);padding:32px;overflow:auto}
+dialog[open]{animation:show .3s}
+dialog::backdrop{background:#211b3c85;backdrop-filter:blur(4px)}
+.close{position:absolute;right:11px;top:7px;font-size:26px;width:36px;background:white;border-radius:50%}
+dialog .bar{margin:18px 0}
+dialog p{line-height:1.6}
+dialog .series{width:100%}
+.option{display:block;width:100%;margin:12px 0}
+.wrong{background:#ffceab}
+.center{text-align:center}
+.center svg{animation:bob 1s infinite}
+pre{background:var(--ink);color:white;padding:18px;border-radius:14px;overflow:auto;font:15px/1.6 Consolas,monospace}
+pre button{float:right;color:#cdbfff;font-size:13px}
+em{font-style:normal;color:#ffdc72}
+@keyframes show{from{opacity:0;transform:translateY(12px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes shine{0%,100%{scale:.2;opacity:.3}50%{scale:1.2}}
+@media(max-width:980px){
+body{margin:0 0 80px}
+aside{inset:auto 0 0;width:100%;padding:0;border:0;border-top:2px solid}
+#logo,#gift{display:none}
+nav{display:flex;margin:0}
+nav button{font-size:11px;flex-direction:column;gap:4px;padding:7px 0;margin:0;border-radius:0}
+nav button.active{border-color:transparent;box-shadow:none}
+}
+@media(max-width:640px){
+:root{--pad:14px}
+header{height:65px;font-size:12px;justify-content:space-between}
+header button{gap:3px}
+header .profile{font-size:0;margin:0}
+.profile small{font-size:12px;padding:4px}
+header .pic{width:20px}
+.profile svg{width:30px}
+main{padding-top:18px}
+.heading{margin-bottom:18px;gap:4px}
+h1{font-size:26px}
+.select{padding:9px 5px;font-size:12px}
+.row{display:block}
+.series{margin-top:20px;width:100%}
+dialog{padding:24px 16px}
+nav button{font-size:clamp(9px,2.5vw,12px)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.map{position:relative}
+.scroll{max-height:max(455px,calc((100vw - var(--side) - 2 * var(--pad)) / 2));cursor:grab;user-select:none}
+.scroll:active{cursor:grabbing}
+.scene{container-type:inline-size}
+.pin{z-index:2}
+.here{z-index:3}
+.here .avatar{width:10cqw;height:11cqw;filter:drop-shadow(0 3px 0 #44223136)}
+.pet{position:absolute;width:4.7cqw;height:5cqw;left:calc(50% + 4cqw);bottom:116%;animation:bob 1.6s infinite;pointer-events:none}
+.pin button{width:4.6cqw;font-size:2.6cqw}
+.here button{width:5.7cqw}
+.pin span{font-size:clamp(12px,1.35cqw,20px)}
+.here span{font-size:clamp(15px,1.7cqw,22px)}
+.mill,.boat,.ship,.camp,.treasure,.controls{position:absolute}
+.mill{left:25.83%;top:19%;width:7px;aspect-ratio:1;border-radius:50%;background:#44253b;animation:rotate 14s linear infinite}
+.mill:before,.mill:after{content:'';position:absolute;left:50%;top:50%;width:10cqw;height:1.35cqw;translate:-50% -50%;background:repeating-linear-gradient(90deg,#ffedb9 0 6%,#ae6541 6% 8%);border:2px solid #70364b}
+.mill:after{rotate:90deg}
+@keyframes rotate{to{rotate:360deg}}
+.boat,.ship{width:5.4%;height:auto;left:19%;top:76%;animation:sail 6s ease-in-out infinite alternate}
+.ship{left:68%;top:15%;width:4%;animation-delay:-4s}
+@keyframes sail{to{translate:2cqw -5px}}
+.treasure{left:53%;top:80%}
+.treasure:not(.empty) svg{animation:bob 2s infinite}
+.treasure svg{width:5cqw;height:4cqw;display:block;margin:auto}
+.treasure span{background:#ffde66;border:2px solid;border-radius:8px;padding:2px 6px;font-size:13px}
+.empty{filter:grayscale(1);animation:none}
+.controls{bottom:12px;right:12px;background:#fffdf1;display:flex;align-items:center;border:2px solid;border-radius:12px;box-shadow:2px 3px;z-index:3}
+.controls button{font-size:22px;width:36px;height:36px}
+.controls button:nth-child(2){font-size:13px;width:auto;padding:0 6px}
+.preview{flex-wrap:wrap}
+dialog>.boss{display:block;margin:auto;animation:bob 1.6s infinite}
+.preview button{margin-left:auto}
+.scene b{pointer-events:none}
+@media(max-width:980px){.scroll{max-height:452px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+

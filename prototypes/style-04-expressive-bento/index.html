@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f1eb" />
+    <title>Tutor Flow - Expressive Bento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Tutor Flow - на главную">
+          <span class="brand-mark">tf</span>
+          <span>tutor flow</span>
+        </a>
+
+        <nav class="top-nav" aria-label="Основная навигация">
+          <a class="nav-link is-active" href="#overview">Обзор</a>
+          <a class="nav-link" href="#path">Мой путь</a>
+          <a class="nav-link" href="#schedule">Расписание</a>
+        </nav>
+
+        <div class="top-actions">
+          <button class="icon-button" type="button" data-action="notify" aria-label="Уведомления">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="profile-button" type="button" data-action="profile">
+            <span class="avatar">AK</span>
+            <span class="profile-name">Алексей</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="top" class="bento-grid">
+        <section id="overview" class="card hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow eyebrow-light"><span class="status-pulse"></span> ПОНЕДЕЛЬНИК, 14 ОКТЯБРЯ</p>
+            <h1>Учи английский.<br /><em>Живи свободнее.</em></h1>
+            <p class="hero-description">Твой следующий шаг уже здесь. Двадцать минут практики сегодня - и ты ближе к разговору без переводчика.</p>
+            <div class="hero-actions">
+              <button class="button button-light" type="button" data-action="continue">
+                Продолжить урок
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5" /></svg>
+              </button>
+              <span class="hero-note">Урок 4 из 12 <span class="dot-separator">·</span> 18 мин</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="art-label">EN<br /><strong>04</strong></div>
+            <div class="art-word word-one">speak</div>
+            <div class="art-word word-two">listen</div>
+            <div class="art-word word-three">repeat</div>
+            <div class="art-star">✦</div>
+          </div>
+          <div class="hero-footer"><span>Курс: Everyday English</span><span class="mono">LEVEL B1 → B2</span></div>
+        </section>
+
+        <section class="card continue-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ТВОЙ РИТМ</p>
+              <h2>Продолжить<br />обучение</h2>
+            </div>
+            <span class="round-arrow">↗</span>
+          </div>
+          <div class="lesson-cover">
+            <div class="cover-top"><span>MODULE 04</span><span>12:40</span></div>
+            <div class="cover-title">Make it<br /><span>natural.</span></div>
+            <div class="cover-line"></div>
+            <div class="cover-bottom"><span>Speaking practice</span><span class="play-circle">▶</span></div>
+          </div>
+          <div class="progress-row"><span>72% модуля</span><strong>4 / 6 уроков</strong></div>
+          <div class="progress-bar"><span style="width: 72%"></span></div>
+          <button class="text-button" type="button" data-action="continue">Вернуться к уроку <span>→</span></button>
+        </section>
+
+        <section id="path" class="card map-card">
+          <div class="section-heading map-heading">
+            <div>
+              <p class="eyebrow">БОЛЬШАЯ КАРТИНА</p>
+              <h2>Путь обучения</h2>
+            </div>
+            <button class="view-button" type="button" data-action="map-view">Весь путь <span>↗</span></button>
+          </div>
+          <div class="map-canvas">
+            <div class="map-grid-lines"></div>
+            <svg class="map-route" viewBox="0 0 850 250" preserveAspectRatio="none" aria-hidden="true">
+              <path class="route-under" d="M55 192 C160 208, 170 76, 284 106 S410 198, 495 132 S610 54, 700 87 S770 192, 820 145" />
+              <path class="route-main" d="M55 192 C160 208, 170 76, 284 106 S410 198, 495 132 S610 54, 700 87 S770 192, 820 145" />
+            </svg>
+            <button class="map-node node-done" type="button" data-node="1" aria-label="Урок 1, завершён"><span>✓</span></button>
+            <button class="map-node node-done node-two" type="button" data-node="2" aria-label="Урок 2, завершён"><span>✓</span></button>
+            <button class="map-node node-active node-three" type="button" data-node="3" aria-label="Урок 3, текущий"><span>04</span></button>
+            <button class="map-node node-locked node-four" type="button" data-node="4" aria-label="Урок 4, закрыт"><span>05</span></button>
+            <button class="map-node node-locked node-five" type="button" data-node="5" aria-label="Урок 5, закрыт"><span>06</span></button>
+            <div class="map-caption caption-one">Основы<br /><small>завершено</small></div>
+            <div class="map-caption caption-two">Natural<br /><small>сейчас здесь</small></div>
+            <div class="map-caption caption-three">Fluency<br /><small>скоро</small></div>
+          </div>
+          <div class="map-footer"><span><i class="legend-dot is-done"></i> пройдено</span><span><i class="legend-dot is-current"></i> в процессе</span><span><i class="legend-dot is-locked"></i> впереди</span><strong>4 недели до цели</strong></div>
+        </section>
+
+        <section class="card missions-card">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="eyebrow">МАЛЕНЬКИЕ ШАГИ</p>
+              <h2>Миссии дня</h2>
+            </div>
+            <span class="mission-count"><strong data-mission-count>2</strong> / 3</span>
+          </div>
+          <div class="mission-list">
+            <button class="mission-item is-complete" type="button" data-mission>
+              <span class="check-mark">✓</span><span><strong>Разогреться</strong><small>5 новых слов</small></span><em>+10 XP</em>
+            </button>
+            <button class="mission-item is-complete" type="button" data-mission>
+              <span class="check-mark">✓</span><span><strong>Поймать ритм</strong><small>Подкаст · 8 мин</small></span><em>+20 XP</em>
+            </button>
+            <button class="mission-item" type="button" data-mission>
+              <span class="check-mark"></span><span><strong>Сказать вслух</strong><small>Speaking · 10 мин</small></span><em>+30 XP</em>
+            </button>
+          </div>
+          <div class="mission-footer"><span>Ещё одна - и бонус недели твой</span><span class="sparkle">✦</span></div>
+        </section>
+
+        <section class="card streak-card">
+          <div class="streak-top"><p class="eyebrow">НЕ ТЕРЯЙ ТЕМП</p><span class="flame">✦</span></div>
+          <div class="streak-number">12<span>дней</span></div>
+          <p class="streak-copy">Твоя самая длинная серия<br /><strong>17 дней</strong></p>
+          <div class="week-bars" aria-label="Активность за неделю">
+            <span class="week-bar is-done"><i></i><small>Пн</small></span>
+            <span class="week-bar is-done"><i></i><small>Вт</small></span>
+            <span class="week-bar is-done"><i></i><small>Ср</small></span>
+            <span class="week-bar is-done"><i></i><small>Чт</small></span>
+            <span class="week-bar is-current"><i></i><small>Пт</small></span>
+            <span class="week-bar"><i></i><small>Сб</small></span>
+            <span class="week-bar"><i></i><small>Вс</small></span>
+          </div>
+        </section>
+
+        <section class="card achievements-card">
+          <div class="section-heading compact-heading">
+            <div><p class="eyebrow">ТВОИ МОМЕНТЫ</p><h2>Достижения</h2></div>
+            <span class="achievement-total">08</span>
+          </div>
+          <div class="badge-row">
+            <button class="badge badge-coral" type="button" data-badge="first" aria-label="Первый шаг"><span>↗</span><small>первый<br />шаг</small></button>
+            <button class="badge badge-lime" type="button" data-badge="streak" aria-label="Серия"><span>∞</span><small>12 дней<br />в ритме</small></button>
+            <button class="badge badge-lavender" type="button" data-badge="words" aria-label="Словарный запас"><span>Aa</span><small>100<br />слов</small></button>
+            <button class="badge badge-dark" type="button" data-badge="next" aria-label="Следующее достижение"><span>+</span><small>ещё<br />впереди</small></button>
+          </div>
+          <button class="text-button" type="button" data-action="achievements">Смотреть все достижения <span>→</span></button>
+        </section>
+
+        <section id="schedule" class="card schedule-card">
+          <div class="section-heading compact-heading">
+            <div><p class="eyebrow">СЛЕДУЮЩИЕ ШАГИ</p><h2>Расписание</h2></div>
+            <button class="round-arrow subtle" type="button" data-action="calendar" aria-label="Открыть календарь">↗</button>
+          </div>
+          <div class="schedule-tabs" role="tablist" aria-label="Дни расписания">
+            <button class="schedule-tab is-selected" type="button" data-day="mon" role="tab">Пн <strong>14</strong></button>
+            <button class="schedule-tab" type="button" data-day="wed" role="tab">Ср <strong>16</strong></button>
+            <button class="schedule-tab" type="button" data-day="fri" role="tab">Пт <strong>18</strong></button>
+          </div>
+          <div class="schedule-event" data-schedule-event>
+            <span class="event-time">09:30</span>
+            <div><strong>Speaking club</strong><small>с Анной · 45 минут</small></div>
+            <span class="event-arrow">↗</span>
+          </div>
+          <div class="schedule-event secondary-event" data-schedule-secondary>
+            <span class="event-time">18:00</span>
+            <div><strong>Vocabulary sprint</strong><small>самостоятельно · 15 минут</small></div>
+            <span class="event-arrow">↗</span>
+          </div>
+        </section>
+
+        <section class="card thought-card">
+          <span class="thought-mark">“</span>
+          <p>Consistency makes<br /><em>confidence.</em></p>
+          <span class="thought-caption">Заметка на сегодня</span>
+          <div class="thought-doodle">✳</div>
+        </section>
+      </main>
+
+      <footer class="page-footer"><span>tutor flow / expressive bento</span><span>Собрано для твоего ритма <span class="footer-dot">●</span></span></footer>
+    </div>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

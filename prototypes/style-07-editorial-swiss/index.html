@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Редакция / Tutor Flow</title>
+  <meta name="description" content="Editorial Swiss learning interface demo for Tutor Flow." />
+  <style>
+    :root {
+      --ink: #171717;
+      --paper: #f3f0e9;
+      --paper-2: #e7e2d9;
+      --acid: #d7ff32;
+      --blue: #2745ff;
+      --orange: #ff6038;
+      --lavender: #c8c0ff;
+      --line: rgba(23, 23, 23, .18);
+      --muted: #6d6a64;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { color: var(--paper); background: var(--ink); }
+
+    .site-shell { max-width: 1540px; margin: 0 auto; padding: 0 32px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 76px;
+      border-bottom: 1px solid var(--ink);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 14px; height: 14px; background: var(--blue); border: 1px solid var(--ink); }
+    .topbar-nav { display: flex; gap: 28px; color: var(--muted); }
+    .topbar-nav a:hover, .topbar-nav a:focus-visible { color: var(--ink); }
+    .topbar-meta { display: flex; align-items: center; gap: 16px; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+      gap: 56px;
+      min-height: 720px;
+      padding: 70px 0 80px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .hero-copy { position: relative; padding-top: 40px; }
+    .kicker, .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .kicker::before, .section-kicker::before { content: ''; width: 42px; height: 1px; background: currentColor; }
+    .hero h1 {
+      max-width: 780px;
+      margin: 34px 0 26px;
+      font-size: clamp(72px, 10.3vw, 168px);
+      line-height: .83;
+      letter-spacing: -.085em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .hero h1 em { color: var(--blue); font-family: var(--serif); font-weight: 400; letter-spacing: -.08em; }
+    .hero-intro { max-width: 450px; margin: 0 0 40px 10%; font-size: 19px; line-height: 1.28; }
+    .hero-intro strong { font-weight: 700; }
+    .hero-index {
+      position: absolute;
+      left: 0;
+      bottom: 8px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-size: 10px;
+    }
+    .hero-index span { display: block; color: var(--muted); margin-top: 12px; }
+
+    .hero-art { position: relative; min-height: 540px; }
+    .art-label { position: absolute; top: 0; right: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+    .art-canvas {
+      position: absolute;
+      inset: 45px 0 24px 10%;
+      background: var(--blue);
+      overflow: hidden;
+      border: 1px solid var(--ink);
+    }
+    .art-canvas::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0 46px, rgba(255,255,255,.13) 46px 47px);
+      opacity: .7;
+    }
+    .art-canvas::after {
+      content: '07';
+      position: absolute;
+      right: -14px;
+      bottom: -34px;
+      color: var(--acid);
+      font-size: 260px;
+      line-height: 1;
+      letter-spacing: -.14em;
+      font-weight: 800;
+    }
+    .art-stamp { position: absolute; top: 12%; left: 12%; z-index: 1; width: 112px; height: 112px; border: 1px solid var(--ink); background: var(--acid); display: grid; place-items: center; border-radius: 50%; transform: rotate(-15deg); text-align: center; text-transform: uppercase; font-size: 10px; font-weight: 700; line-height: 1.1; }
+    .art-stack { position: absolute; z-index: 1; right: 10%; top: 22%; width: 56%; height: 58%; transform: rotate(-8deg); }
+    .art-sheet { position: absolute; width: 72%; height: 78%; border: 1px solid var(--ink); box-shadow: 14px 14px 0 rgba(23,23,23,.9); }
+    .art-sheet.one { inset: 0 10% 12% 0; background: var(--paper); }
+    .art-sheet.two { inset: 10% 0 0 16%; background: var(--orange); }
+    .art-sheet.three { inset: 22% 12% 10% 28%; background: var(--lavender); box-shadow: 8px 8px 0 var(--ink); }
+    .art-sheet.three::before { content: ''; display: block; width: 58%; height: 58%; margin: 18% auto; border: 1px solid var(--ink); border-radius: 50%; box-shadow: inset 0 0 0 18px var(--lavender), inset 0 0 0 19px var(--ink); }
+    .art-caption { position: absolute; right: 0; bottom: 0; font-family: var(--serif); font-size: 14px; font-style: italic; }
+    .scroll-cue { position: absolute; bottom: 25px; left: 0; display: flex; align-items: center; gap: 10px; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
+    .scroll-cue i { display: block; width: 36px; height: 1px; background: var(--ink); }
+
+    .statement { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 32px; padding: 26px 0; border-bottom: 1px solid var(--ink); text-transform: uppercase; font-size: 10px; letter-spacing: .1em; }
+    .statement strong { font-size: 11px; }
+    .statement p { margin: 0; max-width: 560px; line-height: 1.5; }
+    .statement .right { justify-self: end; text-align: right; }
+
+    .section { padding: 100px 0; border-bottom: 1px solid var(--ink); }
+    .section-heading { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 32px; margin-bottom: 62px; align-items: end; }
+    .section-heading h2 { grid-column: 2; margin: 0; font-size: clamp(46px, 7vw, 104px); line-height: .88; letter-spacing: -.08em; text-transform: uppercase; }
+    .section-heading h2 em { font-family: var(--serif); font-weight: 400; text-transform: none; letter-spacing: -.07em; }
+    .heading-note { grid-column: 3; align-self: end; margin: 0; max-width: 210px; font-size: 13px; }
+
+    .map-layout { display: grid; grid-template-columns: 1fr 3fr; gap: 32px; }
+    .map-aside { border-top: 1px solid var(--ink); padding-top: 15px; }
+    .map-aside p { margin: 0 0 32px; color: var(--muted); font-size: 13px; }
+    .progress-block { margin-top: 100px; }
+    .progress-top { display: flex; justify-content: space-between; text-transform: uppercase; font-size: 10px; letter-spacing: .1em; }
+    .progress-track { height: 8px; margin-top: 12px; background: var(--paper-2); border: 1px solid var(--ink); }
+    .progress-fill { width: 43%; height: 100%; background: var(--blue); transition: width .4s ease; }
+    .map-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(190px, auto); gap: 12px; position: relative; }
+    .map-grid::before { content: ''; position: absolute; top: 24px; left: 10%; right: 12%; border-top: 1px dashed var(--ink); opacity: .45; }
+    .module { position: relative; min-height: 190px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--ink); background: var(--paper); cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; text-align: left; }
+    .module:hover, .module:focus-visible { transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--ink); outline: none; }
+    .module.active { background: var(--acid); }
+    .module.complete { background: var(--blue); color: white; }
+    .module:nth-child(2) { margin-top: 44px; background: var(--orange); }
+    .module:nth-child(3) { margin-top: 88px; }
+    .module:nth-child(4) { margin-top: 44px; background: var(--lavender); }
+    .module:nth-child(5) { margin-top: 28px; background: var(--lavender); }
+    .module:nth-child(6) { margin-top: 78px; background: var(--acid); }
+    .module:nth-child(7) { margin-top: 30px; background: var(--orange); }
+    .module:nth-child(8) { margin-top: 72px; background: var(--blue); color: white; }
+    .module-num { font-size: 48px; line-height: .8; font-weight: 800; letter-spacing: -.08em; }
+    .module-status { position: absolute; top: 15px; right: 15px; width: 11px; height: 11px; border-radius: 50%; border: 1px solid currentColor; }
+    .module.complete .module-status { background: var(--acid); border-color: var(--acid); }
+    .module h3 { margin: 0; max-width: 150px; font-size: 16px; line-height: 1.05; text-transform: uppercase; letter-spacing: -.04em; }
+    .module-meta { display: flex; justify-content: space-between; gap: 8px; text-transform: uppercase; font-size: 9px; letter-spacing: .08em; }
+
+    .lesson { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 32px; }
+    .lesson-aside { display: flex; flex-direction: column; justify-content: space-between; border-top: 1px solid var(--ink); padding-top: 15px; }
+    .lesson-aside p { margin: 0; max-width: 190px; font-family: var(--serif); font-size: 19px; line-height: 1.15; }
+    .lesson-aside .issue { font-size: 11px; line-height: 1.3; font-family: var(--sans); text-transform: uppercase; letter-spacing: .1em; }
+    .article { border-top: 1px solid var(--ink); padding-top: 15px; }
+    .article-header { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+    .article h3 { margin: 28px 0 22px; font-family: var(--serif); font-size: clamp(40px, 5vw, 76px); line-height: .92; font-weight: 400; letter-spacing: -.06em; }
+    .article-lede { max-width: 560px; margin: 0 0 42px; font-size: 20px; line-height: 1.25; }
+    .article-body { display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; }
+    .article-body p { margin: 0 0 18px; max-width: 370px; }
+    .dropcap::first-letter { float: left; margin: .06em .08em 0 0; font-family: var(--serif); font-size: 76px; line-height: .7; }
+    .pullquote { margin: 32px 0; padding: 20px 0 20px 20px; border-left: 4px solid var(--orange); font-family: var(--serif); font-size: 27px; line-height: 1.05; }
+    .article-side { display: flex; flex-direction: column; gap: 24px; }
+    .diagram { border: 1px solid var(--ink); background: var(--lavender); padding: 18px; min-height: 245px; }
+    .diagram figcaption, .figure figcaption { margin-top: 12px; text-transform: uppercase; letter-spacing: .08em; font-size: 9px; }
+    .diagram svg { width: 100%; height: 170px; overflow: visible; }
+    .code-card { border: 1px solid var(--ink); background: var(--ink); color: var(--acid); padding: 18px; font-family: 'Courier New', monospace; font-size: 11px; line-height: 1.55; overflow: auto; }
+    .code-card .comment { color: #8c8c8c; }
+
+    .closing { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 32px; padding: 96px 0 115px; }
+    .closing h2 { grid-column: 2; margin: 0; font-size: clamp(52px, 8vw, 120px); line-height: .86; letter-spacing: -.09em; text-transform: uppercase; }
+    .closing h2 span { display: block; color: var(--blue); font-family: var(--serif); font-weight: 400; text-transform: none; }
+    .closing-note { grid-column: 3; align-self: end; font-size: 13px; }
+    .cta { display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; padding: 13px 15px; border: 1px solid var(--ink); background: var(--acid); text-transform: uppercase; letter-spacing: .08em; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .cta:hover, .cta:focus-visible { background: var(--ink); color: var(--acid); outline: none; }
+    .arrow { font-size: 18px; line-height: 0; }
+    .footer { display: flex; justify-content: space-between; gap: 24px; padding: 18px 0 30px; border-top: 1px solid var(--ink); text-transform: uppercase; letter-spacing: .1em; font-size: 9px; }
+
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 5; max-width: 310px; padding: 14px 16px; color: white; background: var(--ink); border-left: 5px solid var(--acid); transform: translateY(150%); transition: transform .3s ease; font-size: 13px; }
+    .toast.show { transform: translateY(0); }
+    @media (max-width: 900px) {
+      .site-shell { padding: 0 20px; }
+      .hero, .lesson { grid-template-columns: 1fr; }
+      .hero { min-height: auto; gap: 52px; }
+      .hero-copy { padding-top: 0; }
+      .hero h1 { font-size: clamp(64px, 16vw, 126px); }
+      .hero-intro { margin-left: 0; }
+      .hero-art { min-height: 510px; }
+      .art-canvas { inset-left: 0; margin-left: 0; }
+      .statement, .section-heading, .closing { grid-template-columns: 1fr; gap: 20px; }
+      .section-heading h2, .closing h2, .heading-note, .closing-note { grid-column: auto; }
+      .map-layout { grid-template-columns: 1fr; }
+      .progress-block { margin-top: 34px; }
+      .map-grid { grid-template-columns: repeat(2, 1fr); }
+      .module:nth-child(n) { margin-top: 0; }
+      .article-body { grid-template-columns: 1fr; }
+      .lesson-aside { gap: 30px; }
+    }
+    @media (max-width: 560px) {
+      .topbar-nav { display: none; }
+      .hero { padding-top: 42px; }
+      .hero-art { min-height: 370px; }
+      .art-canvas { inset: 35px 0 28px; }
+      .art-canvas::after { font-size: 160px; }
+      .art-stamp { width: 84px; height: 84px; font-size: 8px; }
+      .map-grid { grid-template-columns: 1fr; }
+      .module { min-height: 145px; }
+      .module-num { font-size: 40px; }
+      .section { padding: 72px 0; }
+      .footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Tutor Flow - в начало"><span class="brand-mark"></span><span>Tutor Flow / Issue 07</span></a>
+      <nav class="topbar-nav" aria-label="Основная навигация">
+        <a href="#map">Карта</a><a href="#lesson">Урок</a><a href="#notes">Примечания</a>
+      </nav>
+      <div class="topbar-meta"><span class="live-dot"></span><span>В процессе / 43%</span></div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <div class="kicker">Редакция учебного процесса</div>
+          <h1 id="page-title">Учиться<br /><em>ясно.</em></h1>
+          <p class="hero-intro">Курс собран как <strong>журнал:</strong> с ритмом, полями для заметок и маршрутами, которые видно с первого взгляда.</p>
+          <div class="hero-index">Сезон 01 <span>30 дней / 08 модулей</span></div>
+          <div class="scroll-cue"><i></i>Листайте ниже</div>
+        </div>
+        <div class="hero-art" aria-label="Абстрактная композиция из учебных материалов">
+          <span class="art-label">Композиция 07 / 2024</span>
+          <div class="art-canvas">
+            <div class="art-stamp">сначала<br />смысл</div>
+            <div class="art-stack"><div class="art-sheet one"></div><div class="art-sheet two"></div><div class="art-sheet three"></div></div>
+          </div>
+          <span class="art-caption">Форма следует за вопросом.</span>
+        </div>
+      </section>
+
+      <div class="statement">
+        <strong>01 — Принцип</strong>
+        <p>«Сложное становится рабочим, когда у него есть видимая структура»</p>
+        <span class="right">Открытая система / выпуск 07</span>
+      </div>
+
+      <section id="map" class="section" aria-labelledby="map-title">
+        <div class="section-heading">
+          <div class="section-kicker">Навигация</div>
+          <h2 id="map-title">Карта<br /><em>обучения</em></h2>
+          <p class="heading-note">Восемь коротких модулей. Один маршрут от наблюдения к собственному методу.</p>
+        </div>
+        <div class="map-layout">
+          <aside class="map-aside">
+            <p>Выберите модуль, чтобы раскрыть редакторскую заметку. Завершённые блоки отмечаются цветом.</p>
+            <div class="progress-block">
+              <div class="progress-top"><span>Общий прогресс</span><strong id="progress-value">43%</strong></div>
+              <div class="progress-track" role="progressbar" aria-label="Общий прогресс" aria-valuemin="0" aria-valuemax="100" aria-valuenow="43"><div id="progress-fill" class="progress-fill"></div></div>
+            </div>
+          </aside>
+          <div class="map-grid" id="module-grid" aria-label="Модули обучения">
+            <button class="module complete" data-title="Наблюдение" data-copy="Сначала зафиксируйте факты: ритм, повторения и места, где внимание спотыкается."><span class="module-num">01</span><span class="module-status"></span><h3>Наблюдение</h3><span class="module-meta"><span>12 мин</span><span>✓ готово</span></span></button>
+            <button class="module active" data-title="Вопрос" data-copy="Хороший вопрос не ускоряет ответ - он меняет точку зрения. Сформулируйте один, но точный."><span class="module-num">02</span><span class="module-status"></span><h3>Вопрос</h3><span class="module-meta"><span>18 мин</span><span>сейчас</span></span></button>
+            <button class="module" data-title="Контекст" data-copy="Контекст задаёт масштаб. Сверьте идею с ограничениями, аудиторией и реальным временем."><span class="module-num">03</span><span class="module-status"></span><h3>Контекст</h3><span class="module-meta"><span>24 мин</span><span>далее</span></span></button>
+            <button class="module" data-title="Сетка" data-copy="Сетка - это обещание порядка. Нарушайте её только там, где нарушение добавляет смысл."><span class="module-num">04</span><span class="module-status"></span><h3>Сетка</h3><span class="module-meta"><span>31 мин</span><span>далее</span></span></button>
+            <button class="module" data-title="Иерархия" data-copy="Иерархия помогает глазу выбрать главное. Один экран - один главный жест."><span class="module-num">05</span><span class="module-status"></span><h3>Иерархия</h3><span class="module-meta"><span>20 мин</span><span>далее</span></span></button>
+            <button class="module" data-title="Материал" data-copy="Добавьте фактуру: изображение, цитату, код или пустое место. Материал должен вести мысль."><span class="module-num">06</span><span class="module-status"></span><h3>Материал</h3><span class="module-meta"><span>16 мин</span><span>далее</span></span></button>
+            <button class="module" data-title="Сборка" data-copy="Соберите черновик быстро. Редактура начинается после того, как на странице появляется всё."><span class="module-num">07</span><span class="module-status"></span><h3>Сборка</h3><span class="module-meta"><span>28 мин</span><span>далее</span></span></button>
+            <button class="module" data-title="Публикация" data-copy="Проверьте ритм, подписи и последний переход. Готово - это когда читателю понятно, куда смотреть."><span class="module-num">08</span><span class="module-status"></span><h3>Публикация</h3><span class="module-meta"><span>14 мин</span><span>финал</span></span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="lesson" class="section" aria-labelledby="lesson-title">
+        <div class="section-heading">
+          <div class="section-kicker">Материал урока</div>
+          <h2 id="lesson-title">Урок как<br /><em>статья</em></h2>
+          <p class="heading-note">Не поток карточек, а пространство для чтения, пауз и собственных пометок.</p>
+        </div>
+        <div class="lesson">
+          <aside class="lesson-aside">
+            <p>«Редактор не добавляет громкости. Он оставляет только то, что должно быть услышано».</p>
+            <div class="issue">Поле 02<br />Практика / 18 минут<br />Автор: А. Левин</div>
+          </aside>
+          <article class="article">
+            <div class="article-header"><span class="section-kicker">02 / Вопрос</span><span class="section-kicker">Стр. 04</span></div>
+            <h3>Начните<br />с паузы.</h3>
+            <p class="article-lede">Перед тем как добавлять новый слой, найдите место, где мысль уже есть - но её ещё нельзя увидеть.</p>
+            <div class="article-body">
+              <div>
+                <p class="dropcap">У каждой сильной страницы есть тихий центр. Это не обязательно пустое пространство: им может стать вопрос, изображение или одна строка кода. Главное - дать центру достаточно воздуха, чтобы он стал заметен.</p>
+                <p>В этом упражнении мы не проектируем интерфейс целиком. Мы строим его скелет: определяем первое движение глаза, второе и то, где читателю можно остановиться.</p>
+                <blockquote class="pullquote">«Пауза - это тоже элемент навигации».</blockquote>
+                <p>После этого структура начинает работать как маршрут, а не как набор красивых фрагментов.</p>
+              </div>
+              <div class="article-side">
+                <figure class="diagram">
+                  <svg viewBox="0 0 260 170" role="img" aria-label="Схема движения внимания">
+                    <path d="M22 30H220M22 84H164M22 138H210" stroke="#171717" stroke-width="1" stroke-dasharray="3 4" />
+                    <circle cx="46" cy="30" r="11" fill="#d7ff32" stroke="#171717" />
+                    <circle cx="146" cy="84" r="18" fill="#ff6038" stroke="#171717" />
+                    <circle cx="210" cy="138" r="28" fill="#2745ff" stroke="#171717" />
+                    <path d="M57 30C100 30 88 84 128 84M164 84C200 84 176 138 180 138" fill="none" stroke="#171717" stroke-width="1.5" />
+                    <text x="38" y="34" font-size="8">01</text><text x="138" y="87" fill="white" font-size="8">02</text><text x="202" y="141" fill="white" font-size="8">03</text>
+                  </svg>
+                  <figcaption>Схема 01 / движение внимания</figcaption>
+                </figure>
+                <pre class="code-card"><span class="comment">// порядок чтения</span>
+01  заметить
+02  понять
+03  связать
+04  сделать
+
+<span class="comment">/* пауза между шагами */</span></pre>
+              </div>
+            </div>
+          </article>
+          <aside id="notes" class="lesson-aside">
+            <div><div class="section-kicker">Редакторское поле</div><p style="margin-top: 18px;">Попробуйте описать первый фокус страницы одним предложением.</p><button class="cta" id="note-button" type="button">Добавить заметку <span class="arrow">↗</span></button></div>
+            <div class="issue">Ваша заметка<br /><span id="note-state">ещё не добавлена</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="section-kicker">Следующий разворот</div>
+        <h2 id="closing-title">Сделать<br /><span>видимым.</span></h2>
+        <p class="closing-note">Демо-поток заканчивается здесь. Вернитесь к карте и выберите следующий шаг.<br /><button class="cta" id="finish-button" type="button">Отметить урок <span class="arrow">↗</span></button></p>
+      </section>
+    </main>
+
+    <footer class="footer"><span>Tutor Flow / Editorial Swiss</span><span>Демо-вариант / 2024</span><span>Made for focus</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const modules = [...document.querySelectorAll('.module')];
+    const toast = document.querySelector('#toast');
+    const progressValue = document.querySelector('#progress-value');
+    const progressFill = document.querySelector('#progress-fill');
+    const progressTrack = document.querySelector('.progress-track');
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      window.clearTimeout(showToast.timeout);
+      showToast.timeout = window.setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    modules.forEach((module) => {
+      module.addEventListener('click', () => {
+        modules.forEach((item) => item.classList.remove('active'));
+        module.classList.add('active');
+        showToast(`${module.dataset.title}: ${module.dataset.copy}`);
+      });
+    });
+
+    document.querySelector('#note-button').addEventListener('click', (event) => {
+      event.currentTarget.textContent = 'Заметка сохранена ✓';
+      document.querySelector('#note-state').textContent = '«первый фокус - вопрос»';
+      showToast('Редакторская заметка добавлена в поле урока.');
+    });
+
+    document.querySelector('#finish-button').addEventListener('click', () => {
+      const current = Number.parseInt(progressValue.textContent, 10);
+      const next = Math.min(100, current + 12);
+      progressValue.textContent = `${next}%`;
+      progressFill.style.width = `${next}%`;
+      progressTrack.setAttribute('aria-valuenow', next);
+      const active = document.querySelector('.module.active');
+      if (active) {
+        active.classList.add('complete');
+        active.classList.remove('active');
+        active.querySelector('.module-meta span:last-child').textContent = '✓ готово';
+      }
+      showToast('Урок отмечен как завершённый. Маршрут обновлён.');
+    });
+  </script>
+</body>
+</html>

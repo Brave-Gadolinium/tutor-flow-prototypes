@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Neon Frontier - атмосферное игровое демо Tutor" />
+    <title>Neon Frontier / Command Center</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#top" aria-label="Neon Frontier"><span class="brand-mark"><i></i><i></i><i></i></span><span>NEON<span>FRONTIER</span></span></a>
+        <div class="season-tag"><span class="status-dot"></span> SEASON 01 / ONLINE</div>
+        <nav class="main-nav" aria-label="Навигация">
+          <button class="nav-item is-active" type="button" data-nav="command"><span class="nav-glyph">⌂</span><span>Command center</span><b>01</b></button>
+          <button class="nav-item" type="button" data-nav="campaign"><span class="nav-glyph">◈</span><span>Campaign map</span></button>
+          <button class="nav-item" type="button" data-nav="missions"><span class="nav-glyph">✦</span><span>Missions</span><b class="nav-count">03</b></button>
+          <button class="nav-item" type="button" data-nav="codex"><span class="nav-glyph">▤</span><span>Codex</span></button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="comms-card"><span class="comms-icon">⌁</span><div><small>COMMS CHANNEL</small><strong>Mentor Anna is online</strong></div><span class="live-dot"></span></div>
+        <button class="settings-button" type="button" data-action="settings"><span>⚙</span> System settings</button>
+        <div class="build-label">TUTOR / DEMO BUILD 0.8.4</div>
+      </aside>
+
+      <main class="main-content" id="top">
+        <header class="topbar">
+          <div class="topbar-title"><span class="breadcrumb">SECTOR 03 <i>/</i> THE NEON WILDS</span><span class="signal"><i></i> SIGNAL STABLE</span></div>
+          <div class="topbar-actions"><div class="currency"><span class="currency-icon">✦</span><strong id="xpValue">12 480</strong><small>XP</small></div><div class="currency"><span class="coin-icon">◈</span><strong id="coinValue">860</strong></div><button class="round-button" type="button" data-action="notifications" aria-label="Уведомления">⌁<em></em></button><button class="user-chip" type="button" data-action="profile"><span class="mini-avatar">A</span><span><b>Alexey K.</b><small>RANGER / LVL 08</small></span><i>⌄</i></button></div>
+        </header>
+
+        <div class="dashboard-grid">
+          <section class="command-column">
+            <section class="hero-panel">
+              <div class="hero-backdrop" aria-hidden="true"><div class="moon"></div><div class="mountains mountains-back"></div><div class="mountains mountains-front"></div><div class="hero-grid"></div></div>
+              <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> COMMAND CENTER / 03</div><div class="mission-status"><span class="pulse-ring"></span> ACTIVE RUN <span>·</span> 04:32:18 REMAINING</div><h1>THE NEON<br /><em>WILDS</em></h1><p>Пробуди древний код и проведи экспедицию через руины цифрового мира. Твой следующий сектор уже ждёт.</p><div class="hero-actions"><button class="primary-cta" type="button" data-action="continue">Resume mission <span>→</span></button><button class="ghost-cta" type="button" data-action="trailer"><span>▷</span> View briefing</button></div></div>
+              <div class="hero-character" aria-label="Персонаж Алексей"><div class="character-halo"></div><div class="character-rim"></div>
+                <svg class="operator-art" viewBox="0 0 310 520" role="img" aria-hidden="true"><defs><linearGradient id="suit" x1="0" x2="1"><stop offset="0" stop-color="#152c46"/><stop offset=".48" stop-color="#6c95ad"/><stop offset="1" stop-color="#0c1628"/></linearGradient><linearGradient id="visor" x1="0" x2="1"><stop stop-color="#e4faff"/><stop offset=".35" stop-color="#5ae5f5"/><stop offset="1" stop-color="#7a45ff"/></linearGradient></defs><path fill="#101b2c" d="M52 507c8-79 19-130 51-162 18-18 25-32 27-54h50c2 22 9 36 27 54 32 32 43 83 51 162H52Z"/><path fill="url(#suit)" d="M81 507c7-62 17-111 40-137l25 21 24-21c23 26 33 75 40 137H81Z"/><path fill="#253d54" d="m85 367 45 36-19 37-41-44 15-29Zm140 0-45 36 19 37 41-44-15-29Z"/><path fill="#071322" d="M121 436h68l8 71h-84l8-71Z"/><path fill="#7af1ff" opacity=".55" d="M137 451h36l3 8h-42l3-8Zm-2 17h40v4h-40z"/><path fill="#13263d" d="M86 170c0-59 30-97 69-97s69 38 69 97v61c0 44-31 76-69 76s-69-32-69-76v-61Z"/><path fill="#d5b39a" d="M105 172c0-44 20-72 50-72s50 28 50 72v47c0 35-22 60-50 60s-50-25-50-60v-47Z"/><path fill="#111c2c" d="M87 176c-8-72 18-117 69-117 52 0 77 45 68 117l-25-32-14-26-33 10-45-12-20 60Z"/><path fill="#263a50" d="M72 157c4-62 35-104 84-104 45 0 77 35 84 94l-29-12-12-37-23 13-65-5-17 37-22 14Z"/><path fill="url(#visor)" d="M96 167c17-17 36-24 57-24 22 0 41 7 59 24l-10 34c-14-9-30-13-49-13s-36 4-49 13l-8-34Z"/><path fill="#d5fbff" opacity=".75" d="M111 170c13-9 27-13 42-13l-21 17-25 7 4-11Zm73-1c7 4 14 9 20 15l-5 5-27-9-18-22c10 2 20 5 30 11Z"/><path fill="#1c2f44" d="M100 266c17 18 32 26 55 26s39-8 55-26c-8 43-27 63-55 63s-47-20-55-63Z"/><path fill="#7cf4ff" d="M133 296h44l-9 11h-26l-9-11Z"/><path fill="#75e9f8" opacity=".9" d="m79 373 28-28 29 24-17 30-38-11-2-15Zm152 0-28-28-29 24 17 30 38-11 2-15Z"/></svg>
+                <div class="character-tag"><span class="mini-avatar">A</span><div><b>ALEXEY K.</b><small>RANGER · L8</small></div></div>
+              </div><div class="hero-corner hero-corner--left">NFW-03 / 32.91° N</div><div class="hero-corner hero-corner--right">SCANNING <span class="scanner-bars">▮▮▯</span></div>
+            </section>
+
+            <section class="campaign-panel panel" aria-labelledby="campaignTitle">
+              <div class="section-head"><div><span class="section-kicker">TACTICAL OVERVIEW</span><h2 id="campaignTitle">Campaign map <span>03 / 08</span></h2></div><button class="text-link" type="button" data-action="campaign">Open full map <span>↗</span></button></div>
+              <div class="map-world"><div class="map-stars" aria-hidden="true"></div><div class="map-terrain terrain-a" aria-hidden="true"></div><div class="map-terrain terrain-b" aria-hidden="true"></div><div class="map-route route-done" aria-hidden="true"></div><div class="map-route route-current" aria-hidden="true"></div><button class="map-node node-done node-one" type="button" data-node="done"><span>✓</span><small>01</small><b>BOOT SEQUENCE</b></button><button class="map-node node-done node-two" type="button" data-node="done"><span>✓</span><small>02</small><b>DATA STREAM</b></button><button class="map-node node-current node-three" type="button" data-node="current"><i></i><small>03 / NOW</small><b>LOOP RUNNER</b><em>+240 XP</em></button><button class="map-node node-locked node-four" type="button" data-node="locked"><span>◆</span><small>04</small><b>VOID GARDEN</b></button><button class="map-node node-boss" type="button" data-node="boss"><span>♛</span><small>FINAL ENCOUNTER</small><b>THE SYNTAX WARDEN</b></button><div class="map-label map-label--top">NORTH RIDGE / BIOME: DIGITAL FOREST</div><div class="map-coordinates">41° 24' 12.2&quot; N<br />02° 10' 26.5&quot; E</div><div class="map-tip">CLICK A NODE TO INSPECT <span>⌁</span></div></div>
+              <div class="map-footer"><span><i class="legend legend--done"></i> Cleared <b>02</b></span><span><i class="legend legend--current"></i> Current <b>01</b></span><span><i class="legend legend--locked"></i> Locked <b>05</b></span><button class="map-zoom" type="button" data-action="zoom" aria-label="Масштаб">＋</button></div>
+            </section>
+          </section>
+
+          <aside class="intel-rail">
+            <section class="operator-panel panel"><div class="rail-head"><span class="section-kicker">PLAYER PROFILE</span><button type="button" data-action="profile" aria-label="Профиль">•••</button></div><div class="operator-card"><div class="operator-badge"><span>R</span><small>08</small></div><div><h2>ALEXEY K.</h2><p>RANGER CLASS <span>·</span> SECTOR 03</p></div><div class="rank-mark">✦</div></div><div class="xp-row"><span>RANK PROGRESS</span><b>2 480 / 4 000 XP</b></div><div class="xp-track"><i style="width:62%"></i></div><div class="stat-grid"><div><b>07</b><span>STREAK</span></div><div><b>24</b><span>MISSIONS</span></div><div><b>06</b><span>BADGES</span></div></div></section>
+            <section class="mission-panel panel"><div class="rail-head"><div><span class="section-kicker">DAILY OBJECTIVES</span><h2>Mission log</h2></div><b class="mission-progress">02 / 03</b></div><button class="objective is-done" type="button" data-action="objective"><span class="objective-check">✓</span><span><b>Enter the wilds</b><small>Campaign map opened</small></span><em>+40</em></button><button class="objective" type="button" data-action="objective"><span class="objective-check">○</span><span><b>Loop runner</b><small>Complete current node</small></span><em>+120</em></button><button class="objective" type="button" data-action="objective"><span class="objective-check">○</span><span><b>Keep the signal</b><small>Return tomorrow</small></span><em>+80</em></button></section>
+            <section class="briefing-panel"><div class="briefing-glow"></div><span class="section-kicker">LIVE BRIEFING</span><h2>Mentor Anna<br />is calling.</h2><p>Сегодня, 16:00 <span>·</span> 45 min</p><button class="small-cta" type="button" data-action="session">Join session <span>→</span></button></section>
+            <div class="rail-quote"><span>“</span><p>Every bug is a locked door. You already have the key.</p><small>— ANNA / MENTOR CHANNEL</small></div>
+          </aside>
+        </div>
+        <footer class="footer"><span>NEON FRONTIER / TUTOR LEARNING SYSTEM</span><span><i class="status-dot"></i> ALL SYSTEMS OPERATIONAL</span></footer>
+      </main>
+    </div>
+
+    <div class="mission-modal" id="missionModal" aria-hidden="true"><div class="modal-backdrop" data-action="close-modal"></div><section class="mission-drawer" role="dialog" aria-modal="true" aria-labelledby="missionTitle"><button class="modal-close" type="button" data-action="close-modal" aria-label="Закрыть">×</button><div class="drawer-kicker"><span class="pulse-ring"></span> NODE 03 / ACTIVE MISSION</div><span class="drawer-index">CHAPTER 02</span><h2 id="missionTitle">LOOP<br /><em>RUNNER</em></h2><p class="drawer-lead">Научи свой отряд двигаться ритмично. Циклы превращают повторение в суперсилу.</p><div class="mission-preview"><div class="preview-scan"></div><span class="preview-code">for signal in range(3):</span><span class="preview-arrow">↻</span><div class="preview-readout"><span>THREAT LEVEL</span><b>LOW</b><span>REWARD</span><b>+240 XP</b></div></div><div class="drawer-meta"><span><b>08</b> MINUTES</span><span><b>03</b> CHECKPOINTS</span><span><b>+240</b> XP REWARD</span></div><button class="primary-cta drawer-cta" type="button" data-action="launch">Launch mission <span>→</span></button></section></div>
+
+    <div class="lesson-mode" id="lessonMode" aria-hidden="true"><header class="lesson-topbar"><button class="back-link" type="button" data-action="close-lesson">← <span>Return to command center</span></button><div class="lesson-title"><span class="status-dot"></span> FOCUS MODE <i>/</i> LOOP RUNNER</div><div class="lesson-xp">✦ <b>+240 XP</b></div></header><main class="lesson-layout"><aside class="lesson-side"><span class="section-kicker">MISSION 03</span><h1>Loop<br /><em>runner</em></h1><p>Сделай три шага сквозь цифровой лес. Один цикл - один импульс.</p><div class="lesson-steps"><span class="is-done"><b>01</b> Briefing</span><span class="is-active"><b>02</b> Decode the loop</span><span><b>03</b> Final checkpoint</span></div><div class="lesson-side-art">⌁</div></aside><section class="lesson-content"><div class="lesson-content-head"><div><span class="section-kicker">CHECKPOINT 02 / 03</span><h2>Cycles repeat a command.</h2></div><span class="lesson-timer">◷ 06:12</span></div><p class="lesson-copy">Цикл <code>for</code> запускает одну и ту же команду несколько раз. Вспомни, сколько сигналов отправит этот маленький фрагмент:</p><div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>loop_runner.py</small><button type="button" data-action="copy-code">Copy code</button></div><pre><code><i>for</i> signal <i>in</i> range(<b>3</b>):\n    transmit(signal)\n\n<span class="comment"># three pulses, one clean route</span></code></pre></div><div class="lesson-question"><span class="section-kicker">SELECT YOUR ANSWER</span><h3>How many pulses reach the beacon?</h3><div class="answers"><button type="button" data-answer="wrong">01 pulse</button><button type="button" data-answer="right">03 pulses</button><button type="button" data-answer="wrong">06 pulses</button></div><p class="answer-feedback" id="answerFeedback">Выбери вариант, чтобы проверить гипотезу.</p></div><button class="finish-button" type="button" data-action="complete">Complete checkpoint <span>→</span></button></section></main></div>
+
+    <div class="victory-screen" id="victoryScreen" aria-hidden="true"><div class="victory-particles" aria-hidden="true"></div><div class="victory-content"><span class="victory-kicker">MISSION COMPLETE / SECTOR 03</span><div class="victory-emblem">✦</div><h2>PATH<br /><em>UNLOCKED</em></h2><p>Ты провёл сигнал через Neon Wilds.<br />Следующий сектор уже проявляется на карте.</p><div class="reward-row"><div><b>+240</b><span>XP EARNED</span></div><div><b>+80</b><span>COINS</span></div><div><b>01</b><span>NODE CLEARED</span></div></div><button class="primary-cta" type="button" data-action="close-victory">Return to command center <span>→</span></button></div></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

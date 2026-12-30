@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CodeQuest - игровой интерфейс обучения программированию" />
+    <title>CodeQuest - маршрут ученика</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Основная навигация">
+        <a class="brand" href="#top" aria-label="CodeQuest - на главную">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>code<span>quest</span></span>
+        </a>
+
+        <div class="player-mini">
+          <div class="avatar avatar--small" aria-hidden="true"><span class="avatar-eye"></span><span class="avatar-eye"></span></div>
+          <div>
+            <strong>Алексей</strong>
+            <span>Уровень 8</span>
+          </div>
+          <button class="icon-button" type="button" data-action="profile" aria-label="Открыть профиль">•••</button>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item is-active" type="button" data-nav="map"><span class="nav-icon">⌁</span><span>Мой маршрут</span></button>
+          <button class="nav-item" type="button" data-nav="quests"><span class="nav-icon">✦</span><span>Миссии</span><em>3</em></button>
+          <button class="nav-item" type="button" data-nav="achievements"><span class="nav-icon">◇</span><span>Достижения</span></button>
+          <button class="nav-item" type="button" data-nav="inventory"><span class="nav-icon">▣</span><span>Коллекция</span></button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="streak-card">
+          <span class="streak-flame">✦</span>
+          <div><strong>7 дней</strong><span>серия обучения</span></div>
+          <span class="streak-dots">•••••</span>
+        </div>
+        <button class="nav-item nav-item--quiet" type="button" data-action="settings"><span class="nav-icon">⚙</span><span>Настройки</span></button>
+        <div class="sidebar-version">BETA · сезон 01</div>
+      </aside>
+
+      <main class="main-content" id="top">
+        <header class="topbar">
+          <div class="crumbs"><span>МОЙ МАРШРУТ</span><i>/</i><b>КИБЕРПРОСТРАНСТВО</b></div>
+          <div class="topbar-actions">
+            <div class="stat-pill stat-pill--xp"><span>✦</span><strong id="xpValue">1 240</strong><small>XP</small></div>
+            <div class="stat-pill"><span>◈</span><strong id="coinValue">350</strong></div>
+            <button class="top-icon" type="button" data-action="help" aria-label="Помощь">?</button>
+            <button class="profile-button" type="button" data-action="profile"><span class="avatar avatar--tiny"><span class="avatar-eye"></span><span class="avatar-eye"></span></span><span class="online-dot"></span></button>
+          </div>
+        </header>
+
+        <div class="page-grid">
+          <section class="journey-column">
+            <section class="welcome-panel panel-glow">
+              <div class="welcome-copy">
+                <div class="eyebrow"><span class="live-dot"></span><span id="courseEyebrow">МИР 01 · PYTHON</span><span class="eyebrow-line"></span><span>ГЛАВА 02</span></div>
+                <h1 id="courseTitle">Киберпространство</h1>
+                <p id="courseDescription">Собери первый цифровой артефакт и научись говорить с компьютером на его языке.</p>
+                <div class="welcome-meta">
+                  <div class="progress-block">
+                    <div class="progress-label"><span id="progressText">4 из 8 узлов открыто</span><strong id="progressPercent">50%</strong></div>
+                    <div class="progress-track"><span id="progressBar" style="width: 50%"></span></div>
+                  </div>
+                  <button class="primary-button" type="button" data-action="continue"><span>Продолжить путь</span><b>→</b></button>
+                </div>
+              </div>
+              <div class="welcome-orbit" aria-hidden="true">
+                <div class="orbit-ring orbit-ring--one"></div><div class="orbit-ring orbit-ring--two"></div>
+                <div class="orbit-core"><span class="core-bracket">{ }</span><span class="core-pulse"></span></div>
+                <span class="orbit-spark spark-a">+</span><span class="orbit-spark spark-b">·</span><span class="orbit-spark spark-c">+</span>
+              </div>
+            </section>
+
+            <section class="map-panel" aria-labelledby="mapTitle">
+              <div class="section-heading">
+                <div><div class="eyebrow eyebrow--muted">ТВОЙ ПУТЬ</div><h2 id="mapTitle">Карта навыков</h2></div>
+                <div class="map-tools"><span class="map-legend"><i class="legend-dot legend-dot--done"></i> пройдено</span><span class="map-legend"><i class="legend-dot legend-dot--current"></i> сейчас</span><button class="zoom-button" type="button" data-action="zoom" aria-label="Масштаб карты">⌕</button></div>
+              </div>
+
+              <div class="world-tabs" role="group" aria-label="Выбрать мир">
+                <button class="world-tab is-selected" type="button" data-course="python"><span class="world-tab-icon">⌘</span><span>Python</span></button>
+                <button class="world-tab" type="button" data-course="javascript"><span class="world-tab-icon">JS</span><span>JavaScript</span></button>
+                <button class="world-tab" type="button" data-course="scratch"><span class="world-tab-icon">◆</span><span>Scratch</span></button>
+                <button class="world-tab world-tab--locked" type="button" data-action="locked-course"><span class="world-tab-icon">+</span><span>ещё 3 мира</span></button>
+              </div>
+
+              <div class="map-canvas" id="mapCanvas">
+                <div class="map-grid" aria-hidden="true"></div><div class="map-glow map-glow--left" aria-hidden="true"></div><div class="map-glow map-glow--right" aria-hidden="true"></div>
+                <div class="map-label map-label--top">ГЛАВА 02 <span>·</span> ОСНОВЫ СИНТАКСИСА</div>
+                <svg class="map-lines" viewBox="0 0 900 440" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="path-back" d="M95 340 C170 310 160 245 260 250 S335 335 405 300 S475 205 545 220 S665 250 735 150 S800 95 840 70" />
+                  <path class="path-done" d="M95 340 C170 310 160 245 260 250 S335 335 405 300" />
+                  <path class="path-current" d="M405 300 S475 205 545 220" />
+                  <path class="path-future" d="M545 220 S665 250 735 150 S800 95 840 70" />
+                </svg>
+
+                <button class="map-node node--done node--one" type="button" data-node="0"><span class="node-icon">✓</span><small>01</small><strong>Переменные</strong></button>
+                <button class="map-node node--done node--two" type="button" data-node="1"><span class="node-icon">✓</span><small>02</small><strong>Типы данных</strong></button>
+                <button class="map-node node--done node--three" type="button" data-node="2"><span class="node-icon">✓</span><small>03</small><strong>Условия</strong></button>
+                <button class="map-node node--current node--four" type="button" data-node="3"><span class="node-icon">⌁</span><small>04 · СЕЙЧАС</small><strong>Циклы</strong><em>+150 XP</em></button>
+                <button class="map-node node--available node--five" type="button" data-node="4"><span class="node-icon">↗</span><small>05</small><strong>Функции</strong></button>
+                <button class="map-node node--locked node--six" type="button" data-node="5"><span class="node-icon">◆</span><small>06</small><strong>Коллекции</strong></button>
+                <button class="map-node node--locked node--seven" type="button" data-node="6"><span class="node-icon">◇</span><small>07</small><strong>Мини-проект</strong></button>
+                <button class="boss-node node--boss" type="button" data-node="7"><span class="boss-crown">♛</span><small>ФИНАЛ ГЛАВЫ</small><strong>Страж синтаксиса</strong><em>БОСС</em></button>
+                <div class="map-player-marker" aria-hidden="true"><span class="marker-tail"></span><span class="avatar avatar--map"><span class="avatar-eye"></span><span class="avatar-eye"></span></span></div>
+                <div class="map-scroll-hint">перетаскивай карту <span>↔</span></div>
+              </div>
+            </section>
+          </section>
+
+          <aside class="right-rail" aria-label="Статус игрока">
+            <section class="profile-card rail-card">
+              <div class="rail-heading"><h2>Твой персонаж</h2><button class="dots-button" type="button" data-action="profile">•••</button></div>
+              <div class="character-stage"><div class="character-aura"></div><div class="avatar avatar--large"><span class="avatar-eye"></span><span class="avatar-eye"></span><span class="avatar-mouth"></span></div><div class="character-level">LVL 08</div></div>
+              <div class="level-row"><span>до следующего уровня</span><strong>650 / 1 000 XP</strong></div><div class="level-track"><span style="width: 65%"></span></div>
+            </section>
+            <section class="mission-card rail-card">
+              <div class="rail-heading"><h2>Миссии дня</h2><span class="mission-count">2 / 3</span></div>
+              <button class="mission-row is-done" type="button" data-action="mission"><span class="mission-check">✓</span><span><strong>Открыть карту</strong><small>награда забрана</small></span><em>+20</em></button>
+              <button class="mission-row" type="button" data-action="mission"><span class="mission-check">○</span><span><strong>Пройти тренировку</strong><small>узел «Циклы»</small></span><em>+50</em></button>
+              <button class="mission-row" type="button" data-action="mission"><span class="mission-check">○</span><span><strong>Сохранить серию</strong><small>занимайся сегодня</small></span><em>+30</em></button>
+            </section>
+            <section class="next-card rail-card">
+              <div class="next-kicker"><span class="live-dot"></span> СЛЕДУЮЩАЯ СЕССИЯ</div><strong class="next-time">Сегодня, 16:00</strong><div class="next-details"><span class="mentor-avatar">А</span><span>с наставником Анной</span><span class="next-duration">45 мин</span></div><button class="text-button" type="button" data-action="session">Открыть детали <span>→</span></button>
+            </section>
+            <section class="quote-card"><span class="quote-mark">“</span><p>Каждый баг - это просто незакрытая дверь в новое знание.</p><span class="quote-author">— наставник Анна</span></section>
+          </aside>
+        </div>
+        <footer class="page-footer"><span>CODEQUEST · учись через игру</span><span><i class="footer-dot"></i> прогресс сохранён локально</span></footer>
+      </main>
+    </div>
+
+    <div class="lesson-overlay" id="lessonOverlay" aria-hidden="true">
+      <div class="lesson-shell">
+        <header class="lesson-header"><button class="back-button" type="button" data-action="close-lesson">← <span>Вернуться к карте</span></button><div class="lesson-breadcrumb">PYTHON <span>/</span> ГЛАВА 02 <span>/</span> <b id="lessonHeaderTitle">ЦИКЛЫ</b></div><div class="lesson-header-stats"><span>✦ <strong id="lessonXp">+150 XP</strong></span><button class="top-icon" type="button" data-action="help" aria-label="Помощь">?</button></div></header>
+        <main class="lesson-content">
+          <section class="lesson-main"><div class="lesson-label"><span class="lesson-step-dot"></span><span id="lessonType">МИКРО-УРОК · 04</span><span class="lesson-time">~ 8 минут</span></div><h1 id="lessonTitle">Циклы: повторяем без рутины</h1><p class="lesson-lead" id="lessonLead">Циклы помогают повторить действие столько раз, сколько нужно. Это один из главных супер-скиллов программиста.</p>
+            <div class="concept-card"><div class="concept-number">01</div><div><h2>Знакомство с <span>for</span></h2><p>Представь, что тебе нужно вывести числа от 1 до 5. Вместо пяти одинаковых строк даём компьютеру короткую инструкцию:</p></div></div>
+            <div class="code-window"><div class="code-toolbar"><span><i></i><i></i><i></i><b>first_loop.py</b></span><button class="copy-button" type="button" data-action="copy-code"><span>▣</span> Скопировать</button></div><pre><code><span class="code-purple">for</span> number <span class="code-purple">in</span> <span class="code-yellow">range</span>(<span class="code-orange">1</span>, <span class="code-orange">6</span>):
+    <span class="code-blue">print</span>(number)
+
+<span class="code-comment"># 1 2 3 4 5 - готово!</span></code></pre></div>
+            <div class="tip-card"><span class="tip-icon">✦</span><div><strong>Маленький инсайт</strong><p><code>range(1, 6)</code> включает 1, но останавливается перед 6. В программировании верхняя граница часто не входит в диапазон.</p></div></div>
+          </section>
+          <aside class="lesson-side"><div class="lesson-side-card"><div class="side-card-label">ТВОЯ ЦЕЛЬ</div><h3>Запусти первый цикл</h3><p>Скопируй код, измени диапазон на 10 и представь, что запускаешь его в своей консоли.</p><div class="goal-checks"><span class="goal-check is-done">✓</span><span>Изучить пример</span><span class="goal-check">2</span><span>Изменить код</span><span class="goal-check">3</span><span>Проверить себя</span></div></div><div class="lesson-side-card side-card--challenge"><span class="challenge-icon">⌁</span><div class="side-card-label">БЫСТРАЯ ПРОВЕРКА</div><h3>Что напечатает код?</h3><p><code>range(3)</code> создаст последовательность...</p><div class="answers"><button type="button" data-answer="wrong">1, 2, 3</button><button type="button" data-answer="right">0, 1, 2</button><button type="button" data-answer="wrong">0, 1, 2, 3</button></div><div class="answer-feedback" id="answerFeedback"></div></div><button class="complete-button" type="button" data-action="complete-lesson"><span>Завершить урок</span><b>→</b></button></aside>
+        </main>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

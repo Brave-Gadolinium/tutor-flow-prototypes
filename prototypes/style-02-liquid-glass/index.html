@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tutor Flow - демо интерфейса ученика в стиле Liquid Glass" />
+    <title>Tutor Flow - Liquid Glass</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient--one" aria-hidden="true"></div>
+    <div class="ambient ambient--two" aria-hidden="true"></div>
+    <div class="ambient ambient--three" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <aside class="sidebar glass-surface" aria-label="Основная навигация">
+        <a class="brand" href="#top" aria-label="Tutor Flow - на главную">
+          <span class="brand-orb"><i></i><i></i><i></i></span>
+          <span class="brand-name">tutor<span>flow</span></span>
+        </a>
+
+        <div class="student-mini">
+          <div class="avatar avatar--mini" aria-hidden="true">МК</div>
+          <div><strong>Маша К.</strong><span>Уровень 8</span></div>
+          <span class="online-dot" aria-label="В сети"></span>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item is-active" type="button" data-view="map"><span class="nav-icon">⌁</span><span>Мой путь</span></button>
+          <button class="nav-item" type="button" data-view="tasks"><span class="nav-icon">◈</span><span>Задания</span><em>3</em></button>
+          <button class="nav-item" type="button" data-view="progress"><span class="nav-icon">◌</span><span>Прогресс</span></button>
+          <button class="nav-item" type="button" data-view="library"><span class="nav-icon">▱</span><span>Библиотека</span></button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="streak-tile">
+          <span class="streak-icon">✦</span>
+          <div><strong>12 дней</strong><small>серия обучения</small></div>
+          <span class="streak-ring">72%</span>
+        </div>
+        <button class="nav-item nav-item--quiet" type="button" data-action="settings"><span class="nav-icon">⚙</span><span>Настройки</span></button>
+        <div class="sidebar-note">LIQUID GLASS <span>·</span> DEMO 02</div>
+      </aside>
+
+      <main class="main-content" id="top">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>МОЙ ПУТЬ</span><i>/</i><b>ПРОГРЕСС</b></div>
+          <div class="topbar-actions">
+            <div class="metric-pill"><span class="metric-spark">✦</span><strong id="xpValue">1 240</strong><small>XP</small></div>
+            <div class="metric-pill metric-pill--streak"><span>◒</span><strong>12</strong><small>дней</small></div>
+            <button class="round-button" type="button" data-action="help" aria-label="Помощь">?</button>
+            <button class="top-avatar" type="button" data-action="profile" aria-label="Открыть профиль"><span class="avatar">МК</span><i class="online-dot"></i></button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="hero glass-surface">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="live-dot"></span> ВОЗВРАЩАЙСЯ В РИТМ <span class="eyebrow-line"></span> 12 ДНЕЙ ПОДРЯД</div>
+              <h1>Привет, Маша.<br /><span>Твой поток знаний</span> продолжается.</h1>
+              <p>Сегодня ты ближе к своему первому Python-проекту. Ещё один шаг - и новая способность станет твоей.</p>
+              <div class="hero-actions">
+                <button class="primary-button" type="button" data-action="continue"><span>Продолжить обучение</span><b>↗</b></button>
+                <button class="ghost-button" type="button" data-action="session"><span class="play-icon">▶</span> Следующая сессия <small>16:00</small></button>
+              </div>
+            </div>
+            <div class="hero-orbit" aria-hidden="true">
+              <div class="hero-orbit-ring hero-orbit-ring--outer"></div>
+              <div class="hero-orbit-ring hero-orbit-ring--inner"></div>
+              <div class="hero-orbit-core"><span>&lt;/&gt;</span></div>
+              <span class="orbit-label orbit-label--one">FLOW_08</span>
+              <span class="orbit-label orbit-label--two">+150 XP</span>
+              <span class="orbit-dot orbit-dot--one"></span><span class="orbit-dot orbit-dot--two"></span>
+            </div>
+            <div class="hero-reflection" aria-hidden="true"></div>
+          </section>
+
+          <div class="content-grid">
+            <div class="primary-column">
+              <section class="map-panel glass-surface" aria-labelledby="mapTitle">
+                <div class="section-heading">
+                  <div><div class="eyebrow eyebrow--muted">ТВОЙ МАРШРУТ</div><h2 id="mapTitle">Карта обучения</h2></div>
+                  <div class="map-actions"><span class="map-status"><i></i> синхронизировано</span><button class="round-button round-button--small" type="button" data-action="zoom" aria-label="Изменить масштаб карты">⌕</button></div>
+                </div>
+
+                <div class="course-tabs" role="group" aria-label="Выбрать курс">
+                  <button class="course-tab is-selected" type="button" data-course="python"><span class="course-mark">Py</span><span>Python</span><small>4 / 8</small></button>
+                  <button class="course-tab" type="button" data-course="javascript"><span class="course-mark course-mark--js">JS</span><span>JavaScript</span><small>2 / 8</small></button>
+                  <button class="course-tab" type="button" data-course="design"><span class="course-mark course-mark--ux">✧</span><span>UX-основа</span><small>скоро</small></button>
+                </div>
+
+                <div class="map-viewport" id="mapCanvas">
+                  <div class="map-scene">
+                    <div class="map-grid" aria-hidden="true"></div>
+                    <div class="map-depth map-depth--one" aria-hidden="true"></div>
+                    <div class="map-depth map-depth--two" aria-hidden="true"></div>
+                    <div class="map-caption">ГЛАВА 02 <span>·</span> ЛОГИКА И ЦИКЛЫ</div>
+                    <svg class="map-lines" viewBox="0 0 900 440" preserveAspectRatio="none" aria-hidden="true">
+                      <path class="path-base" d="M82 330 C145 304 152 228 240 246 S320 338 394 286 S466 185 542 211 S638 280 708 178 S785 108 842 78" />
+                      <path class="path-done" d="M82 330 C145 304 152 228 240 246 S320 338 394 286" />
+                      <path class="path-current" d="M394 286 S466 185 542 211" />
+                      <path class="path-future" d="M542 211 S638 280 708 178 S785 108 842 78" />
+                    </svg>
+
+                    <button class="map-node node--done node--one" type="button" data-node="0"><span class="node-icon">✓</span><small>01</small><strong>Переменные</strong></button>
+                    <button class="map-node node--done node--two" type="button" data-node="1"><span class="node-icon">✓</span><small>02</small><strong>Типы данных</strong></button>
+                    <button class="map-node node--done node--three" type="button" data-node="2"><span class="node-icon">✓</span><small>03</small><strong>Условия</strong></button>
+                    <button class="map-node node--current node--four" type="button" data-node="3"><span class="node-icon">⌁</span><small>04 · СЕЙЧАС</small><strong>Циклы</strong><em>+150 XP</em></button>
+                    <button class="map-node node--available node--five" type="button" data-node="4"><span class="node-icon">↗</span><small>05</small><strong>Функции</strong></button>
+                    <button class="map-node node--locked node--six" type="button" data-node="5"><span class="node-icon">·</span><small>06</small><strong>Коллекции</strong></button>
+                    <button class="map-node node--locked node--seven" type="button" data-node="6"><span class="node-icon">·</span><small>07</small><strong>Мини-проект</strong></button>
+                    <button class="final-node node--final" type="button" data-node="7"><span>✦</span><small>ФИНАЛ</small><strong>Первый проект</strong></button>
+                    <div class="map-player-marker" aria-hidden="true"><span class="marker-tail"></span><span class="avatar avatar--map">МК</span></div>
+                    <div class="map-scroll-hint">перетаскивай поток <span>↔</span></div>
+                  </div>
+                </div>
+
+                <div class="map-footer"><div><i class="legend-dot legend-dot--done"></i> пройдено <i class="legend-dot legend-dot--current"></i> сейчас <i class="legend-dot legend-dot--next"></i> дальше</div><span>4 из 8 узлов открыто</span></div>
+              </section>
+
+              <section class="assignments glass-surface" aria-labelledby="assignmentsTitle">
+                <div class="section-heading"><div><div class="eyebrow eyebrow--muted">НА СЕГОДНЯ</div><h2 id="assignmentsTitle">Мягкий фокус</h2></div><button class="text-link" type="button" data-action="all-tasks">все задания <span>↗</span></button></div>
+                <div class="assignment-list">
+                  <button class="assignment-row is-done" type="button" data-task="done"><span class="task-check">✓</span><span class="assignment-text"><strong>Разогрев: переменные</strong><small>5 минут · повторение</small></span><span class="task-reward">+20 XP</span></button>
+                  <button class="assignment-row" type="button" data-task="active"><span class="task-check">02</span><span class="assignment-text"><strong>Собрать цикл for</strong><small>12 минут · текущая тема</small></span><span class="task-reward task-reward--active">+80 XP</span></button>
+                  <button class="assignment-row" type="button" data-task="next"><span class="task-check">03</span><span class="assignment-text"><strong>Мини-практика: счётчик</strong><small>15 минут · после урока</small></span><span class="task-reward">+120 XP</span></button>
+                </div>
+              </section>
+            </div>
+
+            <aside class="right-rail" aria-label="Статус ученика">
+              <section class="profile-card glass-surface">
+                <div class="rail-heading"><div><div class="eyebrow eyebrow--muted">ПРОФИЛЬ УЧЕНИКА</div><h2>Маша К.</h2></div><button class="more-button" type="button" data-action="profile" aria-label="Ещё о профиле">•••</button></div>
+                <div class="profile-visual"><div class="profile-halo"></div><div class="avatar avatar--large">МК</div><span class="profile-spark spark--one">+</span><span class="profile-spark spark--two">✦</span><div class="level-badge">LVL 08</div></div>
+                <div class="profile-meta"><span>до следующего уровня</span><strong id="levelValue">650 / 1 000 XP</strong></div>
+                <div class="progress-track"><span id="levelBar" style="width:65%"></span></div>
+                <div class="profile-stats"><div><strong>18</strong><span>уроков</span></div><div><strong>7</strong><span>проектов</span></div><div><strong>92%</strong><span>ритм</span></div></div>
+              </section>
+
+              <section class="progress-card glass-surface">
+                <div class="rail-heading"><div><div class="eyebrow eyebrow--muted">ЭНЕРГИЯ ПОТОКА</div><h2>Твой прогресс</h2></div><span class="progress-percent" id="progressPercent">50%</span></div>
+                <div class="liquid-progress" aria-label="Пройдено 50 процентов"><div class="liquid-wave"></div><span>50</span><small>%</small></div>
+                <div class="progress-copy"><strong>Ещё 4 шага</strong><span>до завершения главы</span></div>
+              </section>
+
+              <section class="next-session glass-surface">
+                <div class="session-kicker"><span class="live-dot"></span> СЛЕДУЮЩАЯ СЕССИЯ</div>
+                <strong class="session-time">Сегодня, 16:00</strong>
+                <div class="session-details"><span class="mentor-avatar">А</span><span>Анна · наставник</span><small>45 мин</small></div>
+                <button class="text-link" type="button" data-action="session">открыть детали <span>↗</span></button>
+              </section>
+            </aside>
+          </div>
+        </div>
+        <footer class="page-footer"><span>TUTOR FLOW <i>·</i> LIQUID GLASS</span><span><i class="footer-dot"></i> прогресс сохранён локально</span></footer>
+      </main>
+    </div>
+
+    <div class="lesson-overlay" id="lessonOverlay" aria-hidden="true">
+      <div class="lesson-window glass-surface" role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
+        <header class="lesson-header"><button class="back-button" type="button" data-action="close-lesson">← <span>вернуться к карте</span></button><span class="lesson-breadcrumb">PYTHON <i>/</i> ГЛАВА 02 <i>/</i> <b id="lessonHeaderTitle">ЦИКЛЫ</b></span><span class="lesson-xp">✦ <strong id="lessonXp">+150 XP</strong></span></header>
+        <div class="lesson-content">
+          <section class="lesson-main"><div class="lesson-label"><span class="live-dot"></span> МИКРО-УРОК · 04 <small>~ 8 минут</small></div><h1 id="lessonTitle">Циклы: повторяем без рутины</h1><p class="lesson-lead" id="lessonLead">Циклы помогают повторить действие столько раз, сколько нужно. Это один из главных супер-скиллов программиста.</p>
+            <div class="concept-card"><span>01</span><div><h2>Знакомство с <em>for</em></h2><p>Вместо пяти одинаковых строк даём компьютеру короткую инструкцию. Так рутина превращается в элегантный поток.</p></div></div>
+            <div class="code-window"><div class="code-toolbar"><span><i></i><i></i><i></i><b>first_loop.py</b></span><button class="copy-button" type="button" data-action="copy-code">▣ Скопировать</button></div><pre><code><span class="code-purple">for</span> number <span class="code-purple">in</span> <span class="code-yellow">range</span>(<span class="code-orange">1</span>, <span class="code-orange">6</span>):
+    <span class="code-blue">print</span>(number)
+
+<span class="code-comment"># 1 2 3 4 5 - готово!</span></code></pre></div>
+            <div class="tip-card"><span>✦</span><div><strong>Маленький инсайт</strong><p><code>range(1, 6)</code> включает 1, но останавливается перед 6.</p></div></div>
+          </section>
+          <aside class="lesson-side"><div class="lesson-side-card"><div class="side-label">ТВОЯ ЦЕЛЬ</div><h3>Запусти первый цикл</h3><p>Изучи пример, измени диапазон на 10 и проверь себя.</p><div class="goal-checks"><span class="is-done">✓</span><span>Изучить пример</span><span>2</span><span>Изменить код</span><span>3</span><span>Проверить себя</span></div></div><div class="lesson-side-card challenge-card"><span class="challenge-icon">⌁</span><div class="side-label">БЫСТРАЯ ПРОВЕРКА</div><h3>Что напечатает <code>range(3)</code>?</h3><div class="answers"><button type="button" data-answer="wrong">1, 2, 3</button><button type="button" data-answer="right">0, 1, 2</button><button type="button" data-answer="wrong">0, 1, 2, 3</button></div><div class="answer-feedback" id="answerFeedback"></div></div><button class="complete-button" type="button" data-action="complete-lesson"><span>Завершить урок</span><b>↗</b></button></aside>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

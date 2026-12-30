@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tutor Quest - демо интерфейса обучения в стиле 8-bit RPG" />
+    <title>Tutor Quest - Pixel Academy</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Навигация Tutor Quest">
+        <a class="brand" href="#world" aria-label="Tutor Quest">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span><b>TUTOR</b><em>QUEST</em></span>
+        </a>
+
+        <div class="profile-card">
+          <div class="pixel-avatar pixel-avatar--small" aria-hidden="true"><i class="hair"></i><i class="face"></i><i class="body"></i><i class="book"></i></div>
+          <div><span class="eyebrow">ИГРОК</span><strong>Лёша</strong><small>Ур. 08 · следопыт</small></div>
+          <span class="online-dot" aria-label="В сети"></span>
+        </div>
+
+        <nav class="main-nav">
+          <button class="nav-item is-active" type="button" data-scroll="world"><span class="nav-icon">⌂</span><span>Карта мира</span><b>01</b></button>
+          <button class="nav-item" type="button" data-scroll="quests"><span class="nav-icon">!</span><span>Квесты</span><b class="nav-badge">3</b></button>
+          <button class="nav-item" type="button" data-scroll="inventory"><span class="nav-icon">▦</span><span>Инвентарь</span><b>06</b></button>
+          <button class="nav-item" type="button" data-scroll="achievements"><span class="nav-icon">★</span><span>Достижения</span><b>04</b></button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="rank-box"><span>РАНГ</span><strong>Ученик-кодер</strong><div class="tiny-progress"><i style="width: 68%"></i></div><small>680 / 1000 XP</small></div>
+          <button class="reset-button" type="button" data-action="reset">↻ Сбросить демо</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div><span class="eyebrow">МИР 01 / ПИКСЕЛЬНАЯ АКАДЕМИЯ</span><h1>Тропа знаний</h1></div>
+          <div class="resource-bar" aria-label="Игровые ресурсы">
+            <div class="resource resource--heart"><span class="resource-icon">♥</span><strong id="hearts">4</strong><small>/ 5</small></div>
+            <div class="resource resource--coin"><span class="coin"></span><strong id="coins">320</strong></div>
+            <div class="resource resource--xp"><span class="resource-icon">✦</span><strong id="xp">1 820</strong><small>XP</small></div>
+            <button class="icon-button" type="button" aria-label="Открыть профиль" data-action="profile">?</button>
+          </div>
+        </header>
+
+        <section class="intro-banner" aria-label="Приветствие">
+          <div><span class="eyebrow">СИГНАЛ ОТ NPC · МАСТЕР КОД</span><h2>Готов к следующему уровню?</h2><p>До финального босса главы осталось пройти два испытания. Карта ждёт героя.</p></div>
+          <div class="banner-art" aria-hidden="true"><span class="pixel-sun"></span><span class="pixel-cloud pixel-cloud--one"></span><span class="pixel-cloud pixel-cloud--two"></span><span class="banner-spark">✦</span></div>
+          <button class="primary-button" type="button" data-action="continue">Продолжить <b>▶</b></button>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="map-panel panel" id="world">
+            <div class="panel-heading"><div><span class="eyebrow">КАРТА МИРА</span><h2>Долина алгоритмов</h2></div><div class="map-tools"><span class="map-status"><i></i> онлайн</span><button type="button" class="square-button" data-action="zoom" aria-label="Изменить масштаб">＋</button></div></div>
+            <div class="world-map" id="worldMap" aria-label="Тайловая карта курса">
+              <div class="map-grid" aria-hidden="true"></div>
+              <div class="map-water map-water--one" aria-hidden="true"></div><div class="map-water map-water--two" aria-hidden="true"></div>
+              <div class="map-hill map-hill--one" aria-hidden="true"></div><div class="map-hill map-hill--two" aria-hidden="true"></div>
+              <div class="map-forest map-forest--one" aria-hidden="true"><i></i><i></i><i></i></div><div class="map-forest map-forest--two" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="map-road map-road--one" aria-hidden="true"></div><div class="map-road map-road--two" aria-hidden="true"></div>
+              <div class="map-camp" aria-hidden="true"><span>♣</span><small>ЛАГЕРЬ</small></div>
+              <button class="map-node node--done" type="button" data-node="0" style="--x: 13%; --y: 68%"><span class="node-ring">✓</span><strong>Поля переменных</strong><small>пройдено</small></button>
+              <button class="map-node node--done" type="button" data-node="1" style="--x: 35%; --y: 43%"><span class="node-ring">✓</span><strong>Река типов</strong><small>пройдено</small></button>
+              <button class="map-node node--current" type="button" data-node="2" style="--x: 56%; --y: 60%"><span class="node-ring"><i class="tiny-hero"></i></span><strong>Башня циклов</strong><small>текущий квест</small></button>
+              <button class="map-node node--available" type="button" data-node="3" style="--x: 75%; --y: 32%"><span class="node-ring">✦</span><strong>Сад функций</strong><small>доступно</small></button>
+              <button class="map-node node--locked" type="button" data-node="4" style="--x: 85%; --y: 76%"><span class="node-ring">▣</span><strong>Замок структур</strong><small>уровень 09</small></button>
+              <div class="map-player"><span class="pixel-avatar pixel-avatar--map" aria-hidden="true"><i class="hair"></i><i class="face"></i><i class="body"></i><i class="book"></i></span><b>ЛЁША</b></div>
+              <div class="map-coordinates">X: 08 · Y: 13</div>
+              <div class="map-legend"><span><i class="legend-dot legend-dot--green"></i> пройдено</span><span><i class="legend-dot legend-dot--yellow"></i> доступно</span><span><i class="legend-dot legend-dot--gray"></i> закрыто</span></div>
+            </div>
+            <div class="map-footer"><span><b>ГЛАВА 02</b> · Основы Python</span><div class="progress-line"><i style="width: 48%"></i></div><strong>48%</strong></div>
+          </section>
+
+          <aside class="right-rail" id="quests">
+            <section class="quest-panel panel">
+              <div class="panel-heading"><div><span class="eyebrow">АКТИВНЫЕ КВЕСТЫ</span><h2>Журнал героя</h2></div><span class="quest-count">3</span></div>
+              <article class="quest-card quest-card--main"><div class="quest-card__icon">⚔</div><div><span class="quest-label">ГЛАВНЫЙ КВЕСТ</span><h3>Зажги башню циклов</h3><p>Пройди мини-тест у Мастера Кода и активируй портал.</p><div class="quest-reward"><span class="coin"></span><b>+80</b><span>✦ +180 XP</span></div></div><button class="quest-open" type="button" data-action="open-test" aria-label="Открыть испытание">▶</button></article>
+              <article class="quest-card"><div class="quest-card__icon quest-card__icon--green">✓</div><div><span class="quest-label">ЕЖЕДНЕВНЫЙ</span><h3>Собери 3 монеты</h3><div class="quest-mini-progress"><i style="width: 66%"></i></div><small>2 / 3</small></div><span class="quest-state">+20</span></article>
+              <article class="quest-card"><div class="quest-card__icon quest-card__icon--purple">★</div><div><span class="quest-label">СЕРИЯ</span><h3>Учись 7 дней подряд</h3><div class="quest-mini-progress quest-mini-progress--purple"><i style="width: 85%"></i></div><small>6 / 7 дней</small></div><span class="quest-state">+100</span></article>
+            </section>
+
+            <section class="npc-card panel"><div class="npc-portrait"><span class="pixel-npc" aria-hidden="true"><i class="hat"></i><i class="head"></i><i class="coat"></i></span><span class="npc-bubble">!</span></div><div><span class="eyebrow">NPC · МАСТЕР КОД</span><h3>«Не бойся ошибок»</h3><p>Каждый баг - это секретный проход к новому навыку.</p><button class="text-button" type="button" data-action="talk">Поговорить <b>→</b></button></div></section>
+          </aside>
+        </div>
+
+        <section class="collection-grid" id="inventory">
+          <section class="inventory-panel panel"><div class="panel-heading"><div><span class="eyebrow">РЕТРО-ИНВЕНТАРЬ</span><h2>Рюкзак героя</h2></div><button class="text-button" type="button" data-action="inventory">Все предметы <b>→</b></button></div><div class="inventory-slots"><button class="inventory-slot is-equipped" type="button" data-item="scroll"><span class="item-sprite item-sprite--scroll"></span><b>Карта</b><small>экипировано</small></button><button class="inventory-slot" type="button" data-item="potion"><span class="item-sprite item-sprite--potion"></span><b>Зелье XP</b><small>× 2</small></button><button class="inventory-slot" type="button" data-item="key"><span class="item-sprite item-sprite--key"></span><b>Ключ</b><small>редкий</small></button><button class="inventory-slot" type="button" data-item="gem"><span class="item-sprite item-sprite--gem"></span><b>Кристалл</b><small>× 4</small></button><button class="inventory-slot inventory-slot--empty" type="button" data-action="shop"><span>＋</span><small>найти предмет</small></button></div></section>
+          <section class="achievements-panel panel" id="achievements"><div class="panel-heading"><div><span class="eyebrow">КОЛЛЕКЦИЯ</span><h2>Достижения</h2></div><span class="collection-score">04 / 12</span></div><div class="achievement-row"><div class="achievement is-earned">★</div><div><strong>Первый шаг</strong><small>Открой первую локацию</small></div><span>✓</span></div><div class="achievement-row"><div class="achievement is-earned">⚡</div><div><strong>Скорость света</strong><small>Пройди урок за 5 минут</small></div><span>✓</span></div><div class="achievement-row"><div class="achievement is-locked">?</div><div><strong>Повелитель циклов</strong><small>Заверши главу 02</small></div><span>🔒</span></div></section>
+        </section>
+
+        <footer class="footer-note"><span>● СЕССИЯ СОХРАНЕНА ЛОКАЛЬНО</span><span>v0.6.8 DEMO BUILD</span></footer>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="modal-backdrop" id="testModal" aria-hidden="true"><section class="test-modal" role="dialog" aria-modal="true" aria-labelledby="testTitle"><button class="modal-close" type="button" data-action="close-test" aria-label="Закрыть">×</button><div class="modal-topline"><span class="eyebrow">АРКАДНОЕ ИСПЫТАНИЕ · 01 / 01</span><span class="modal-reward">✦ +180 XP</span></div><div class="test-pixel-scene" aria-hidden="true"><span class="test-star">★</span><span class="test-tower">▥</span><span class="test-player">●</span></div><h2 id="testTitle">Как работает цикл?</h2><p class="test-question">Выбери команду, которая повторит действие 3 раза:</p><div class="answers"><button type="button" data-answer="wrong">if lantern == 3:</button><button type="button" data-answer="right">for i in range(3):</button><button type="button" data-answer="wrong">while coins &lt; 3:</button></div><p class="test-feedback" id="testFeedback"></p><button class="primary-button primary-button--wide" type="button" data-action="claim" disabled>Проверить ответ <b>▶</b></button></section></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

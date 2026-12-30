@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CodeQuest - playful 3D adventure demo" />
+    <title>CodeQuest - Остров изобретателей</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="game-sidebar" aria-label="Разделы CodeQuest">
+        <a class="game-logo" href="#world" aria-label="CodeQuest">
+          <span class="logo-orbit"><i></i><i></i><i></i></span><span>code<span>quest</span></span>
+        </a>
+        <div class="world-switcher">
+          <div class="world-switcher__art" aria-hidden="true"><span class="sun-disc"></span><span class="island-mini"></span></div>
+          <div><small>ТВОЙ МИР</small><strong id="worldSwitcherName">Остров изобретателей</strong><span>Глава 02 · Python</span></div>
+          <button type="button" class="round-button round-button--tiny" data-action="course-picker" aria-label="Сменить мир">⌄</button>
+        </div>
+        <nav class="game-nav">
+          <button class="game-nav__item is-active" type="button" data-view="world"><span class="nav-picture nav-picture--home"></span><span>Мой мир</span></button>
+          <button class="game-nav__item" type="button" data-view="tasks"><span class="nav-picture nav-picture--flag"></span><span>Задания</span><b>3</b></button>
+          <button class="game-nav__item" type="button" data-view="collection"><span class="nav-picture nav-picture--gem"></span><span>Коллекция</span></button>
+          <button class="game-nav__item" type="button" data-view="shop"><span class="nav-picture nav-picture--bag"></span><span>Магазин</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <button class="profile-entry" type="button" data-action="profile">
+            <span class="mini-portrait"><span class="mini-hair"></span><span class="mini-face"></span></span>
+            <span><strong>Лёша</strong><small>Уровень 8</small></span><span class="profile-arrow">→</span>
+          </button>
+          <div class="streak-pill"><span class="streak-icon">✦</span><span><strong>7</strong> дней подряд</span><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </aside>
+
+      <main class="game-main">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>МОЙ МИР</span><b>·</b><strong id="breadcrumbTitle">ОСТРОВ ИЗОБРЕТАТЕЛЕЙ</strong></div>
+          <div class="topbar__actions">
+            <div class="currency currency--xp"><span class="currency-spark">✦</span><strong id="xpValue">1 820</strong><small>XP</small></div>
+            <div class="currency currency--coin"><span class="coin-icon"></span><strong id="coinValue">420</strong></div>
+            <button type="button" class="bell-button" data-action="notifications" aria-label="Уведомления"><span></span></button>
+            <button type="button" class="top-avatar" data-action="profile" aria-label="Открыть персонажа"><span class="portrait-head"></span><span class="portrait-body"></span></button>
+          </div>
+        </header>
+
+        <div class="view world-view is-visible" id="worldView">
+          <section class="adventure-hero" id="world">
+            <div class="hero-skyline" aria-hidden="true"><span class="cloud cloud--a"></span><span class="cloud cloud--b"></span><span class="cloud cloud--c"></span><span class="bird bird--a">⌁</span><span class="bird bird--b">⌁</span></div>
+            <div class="hero-copy">
+              <span class="hero-kicker"><i></i> ТЫ ВЕРНУЛСЯ!</span>
+              <h1>Привет, Лёша!<br /><span>Готов к новой вылазке?</span></h1>
+              <p>Твой остров растёт вместе с твоими навыками. Сегодня открываем мастерскую циклов.</p>
+              <div class="hero-progress"><div class="hero-progress__label"><span>Глава 02 · Основы Python</span><strong id="chapterPercent">42%</strong></div><div class="hero-progress__track"><i id="chapterProgress" style="width:42%"></i></div><small>3 из 7 локаций активированы</small></div>
+              <button class="adventure-button adventure-button--violet" type="button" data-action="continue"><span class="button-icon button-icon--play"></span><span>Продолжить приключение</span><b>→</b></button>
+            </div>
+            <div class="hero-character-wrap" aria-label="Персонаж Лёши">
+              <div class="hero-character-shadow"></div>
+              <svg class="hero-character" id="heroCharacter" viewBox="0 0 300 330" role="img" aria-label="Юный исследователь с планшетом">
+                <defs><linearGradient id="hair" x1="0" x2="1"><stop offset="0" stop-color="#ff8e4c"/><stop offset="1" stop-color="#e84d61"/></linearGradient><linearGradient id="hoodie" x1="0" x2="0" y2="1"><stop stop-color="#836cff"/><stop offset="1" stop-color="#5337c5"/></linearGradient></defs>
+                <ellipse cx="150" cy="306" rx="86" ry="17" fill="#d5c9f4" opacity=".55"/>
+                <path d="M86 230 Q87 169 150 163 Q213 169 216 230 L227 295 Q150 326 73 295Z" fill="url(#hoodie)" stroke="#3f2a9b" stroke-width="5"/>
+                <path d="M104 237 Q80 223 61 249 L75 263 116 250Z" fill="#7658e9" stroke="#3f2a9b" stroke-width="5"/><path d="M194 237 Q220 224 238 251 L226 265 184 249Z" fill="#7658e9" stroke="#3f2a9b" stroke-width="5"/>
+                <rect x="207" y="234" width="49" height="39" rx="10" fill="#f1ae53" stroke="#aa632b" stroke-width="5" transform="rotate(12 207 234)"/><rect x="213" y="239" width="37" height="26" rx="5" fill="#b9eff0" transform="rotate(12 213 239)"/><path d="M222 249l10 4 9-9" fill="none" stroke="#6d52df" stroke-width="3" transform="rotate(12 222 249)"/>
+                <path d="M113 145 Q104 101 112 71 Q119 33 155 32 Q198 36 201 78 L190 151Z" fill="#ffd2a3" stroke="#a95d43" stroke-width="5"/>
+                <path d="M108 101 Q91 69 117 45 Q145 16 179 40 Q211 59 191 99 L175 75 Q150 91 122 73Z" fill="url(#hair)" stroke="#a43d54" stroke-width="5"/>
+                <circle cx="132" cy="106" r="7" fill="#493456"/><circle cx="177" cy="106" r="7" fill="#493456"/><circle cx="134" cy="103" r="2.5" fill="white"/><circle cx="179" cy="103" r="2.5" fill="white"/>
+                <path d="M145 125 Q157 134 170 124" fill="none" stroke="#b65b5b" stroke-width="4" stroke-linecap="round"/><circle cx="112" cy="121" r="9" fill="#ff9e9d" opacity=".65"/><circle cx="194" cy="121" r="9" fill="#ff9e9d" opacity=".65"/>
+                <path d="M111 178 Q150 195 191 178" fill="none" stroke="#f2cb50" stroke-width="8"/><path d="M116 185 Q150 205 185 185" fill="none" stroke="#e9b63b" stroke-width="3"/>
+                <path d="M123 286 L111 318 Q108 326 120 326 L142 325 150 288Z" fill="#ffb34e" stroke="#a75c33" stroke-width="5"/><path d="M177 286 L190 318 Q193 326 181 326 L158 325 150 288Z" fill="#ffb34e" stroke="#a75c33" stroke-width="5"/>
+              </svg>
+              <span class="character-speech">Пойдём, я нашёл новый путь!<i></i></span>
+              <span class="hero-spark hero-spark--a">✦</span><span class="hero-spark hero-spark--b">✦</span><span class="hero-spark hero-spark--c">•</span>
+            </div>
+            <div class="hero-island-shape" aria-hidden="true"></div>
+          </section>
+
+          <section class="stat-ribbon" aria-label="Игровая статистика">
+            <div class="stat-card stat-card--energy"><span class="stat-illustration energy-art"><i></i><b></b><em></em></span><span><small>ЭНЕРГИЯ ЗНАНИЙ</small><strong>1 820 <sup>XP</sup></strong><em>+180 до уровня 9</em></span><div class="stat-meter"><i style="width:72%"></i></div></div>
+            <div class="stat-card stat-card--coins"><span class="stat-illustration coin-art"><i></i><b></b></span><span><small>МОНЕТЫ</small><strong id="statCoins">420</strong><em>можно потратить в магазине</em></span><button type="button" class="mini-action" data-view-jump="shop">+</button></div>
+            <div class="stat-card stat-card--streak"><span class="stat-illustration flame-art"><i></i></span><span><small>СЕРИЯ</small><strong>7 <sup>дней</sup></strong><em>ещё 3 дня до значка</em></span><div class="streak-stars"><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i class="is-today">7</i></div></div>
+          </section>
+
+          <div class="world-content-grid">
+            <section class="world-board-area">
+              <div class="content-heading"><div><span class="section-overline">ТВОЙ МАРШРУТ</span><h2>Остров изобретателей</h2><p>Собери все детали, чтобы запустить маяк знаний.</p></div><div class="map-actions"><button type="button" class="soft-button" data-action="center-map">⌖ К текущему</button><button type="button" class="soft-button soft-button--icon" data-action="zoom-map" aria-label="Увеличить карту">＋</button></div></div>
+              <div class="map-stage" id="mapStage" aria-label="Игровая карта курса Python">
+                <div class="map-sky"><span class="map-cloud map-cloud--one"></span><span class="map-cloud map-cloud--two"></span><span class="map-cloud map-cloud--three"></span><span class="map-bubble bubble--one"></span><span class="map-bubble bubble--two"></span></div>
+                <svg class="island-scene" id="islandScene" viewBox="0 0 1000 570" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="sea" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#92e5e9"/><stop offset="1" stop-color="#56c8d7"/></linearGradient><linearGradient id="grass" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b9ed75"/><stop offset="1" stop-color="#62c95c"/></linearGradient><linearGradient id="cliff" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#dd9b69"/><stop offset="1" stop-color="#9e5e58"/></linearGradient><filter id="islandShadow"><feDropShadow dx="0" dy="14" stdDeviation="8" flood-color="#377d9b" flood-opacity=".32"/></filter></defs>
+                  <path d="M0 0 H1000 V570 H0Z" fill="url(#sea)"/>
+                  <path d="M55 103 Q92 62 183 82 L246 128 224 190 135 205 74 174Z" fill="url(#cliff)" filter="url(#islandShadow)"/><path d="M55 103 Q92 62 183 82 L246 128 224 150 137 166 75 145Z" fill="url(#grass)"/>
+                  <path d="M248 240 Q305 165 422 184 L510 237 490 388 394 447 278 405 225 319Z" fill="url(#cliff)" filter="url(#islandShadow)"/><path d="M248 240 Q305 165 422 184 L510 237 466 292 376 306 278 282Z" fill="url(#grass)"/>
+                  <path d="M548 73 Q650 20 760 70 L836 145 790 234 658 224 577 179Z" fill="url(#cliff)" filter="url(#islandShadow)"/><path d="M548 73 Q650 20 760 70 L836 145 782 172 665 160 577 136Z" fill="url(#grass)"/>
+                  <path d="M610 343 Q683 284 783 323 L876 390 829 500 704 526 625 461Z" fill="url(#cliff)" filter="url(#islandShadow)"/><path d="M610 343 Q683 284 783 323 L876 390 810 422 718 412 639 387Z" fill="url(#grass)"/>
+                  <path d="M0 440 Q90 387 188 422 L240 485 202 570 H0Z" fill="url(#cliff)"/><path d="M0 440 Q90 387 188 422 L218 474 139 488 0 477Z" fill="url(#grass)"/>
+                  <path d="M101 127 C204 209 215 277 317 259 S482 190 608 124" fill="none" stroke="#f9e3a9" stroke-width="10" stroke-linecap="round" stroke-dasharray="3 18"/><path d="M374 271 C473 286 551 350 700 368" fill="none" stroke="#f9e3a9" stroke-width="10" stroke-linecap="round" stroke-dasharray="3 18"/>
+                  <path d="M231 286 Q273 314 249 356" stroke="#90605a" stroke-width="18" fill="none"/><path d="M468 256 Q550 200 603 152" stroke="#90605a" stroke-width="14" fill="none"/>
+                  <g transform="translate(121 90)"><path d="M0 44 L39 11 78 44V86H0Z" fill="#eb8062" stroke="#8f4e52" stroke-width="4"/><path d="M-7 45L39 0 85 45" fill="none" stroke="#ffd36c" stroke-width="12" stroke-linecap="round"/><rect x="28" y="57" width="22" height="29" rx="4" fill="#75c8e7"/><circle cx="39" cy="24" r="7" fill="#ffe26b"/></g>
+                  <g transform="translate(327 210)"><path d="M0 54 L54 17 108 54V117H0Z" fill="#83a8e8" stroke="#4c65ad" stroke-width="5"/><path d="M-8 57L54 8 116 57" fill="none" stroke="#f8bc58" stroke-width="15" stroke-linecap="round"/><rect x="42" y="72" width="25" height="45" rx="5" fill="#5b4ab3"/><rect x="12" y="72" width="17" height="17" rx="3" fill="#b4f1ed"/><rect x="79" y="72" width="17" height="17" rx="3" fill="#b4f1ed"/><circle cx="54" cy="45" r="13" fill="#fff"/><path d="M49 45h10M54 40v10" stroke="#ff835b" stroke-width="4"/></g>
+                  <g transform="translate(682 328)"><path d="M0 82 L66 20 132 82V126H0Z" fill="#f07f88" stroke="#a54875" stroke-width="6"/><path d="M-12 84L66 8 144 84" fill="none" stroke="#ffd65a" stroke-width="17" stroke-linecap="round"/><rect x="51" y="85" width="30" height="42" rx="5" fill="#704ac5"/><path d="M32 65l15-18 15 18M89 65l15-18 15 18" fill="#72d0eb"/></g>
+                  <g transform="translate(740 73)"><path d="M40 118V34" stroke="#8c5c58" stroke-width="6"/><path d="M40 34L95 65 40 77Z" fill="#ff8f66" stroke="#a34f59" stroke-width="4"/><path d="M19 48L40 34M61 41L40 34M40 34L40 13" stroke="#8c5c58" stroke-width="5"/></g>
+                  <g fill="#48ad62" stroke="#267c56" stroke-width="4"><path d="M73 151q-25-38 0-58q28 25 0 58M95 158q-24-36 0-54q27 23 0 54M178 145q-18-32 5-48q22 28-5 48"/></g>
+                  <g fill="#4ba961" stroke="#2b7c58" stroke-width="4"><path d="M265 363q-32-53 4-75q34 40-4 75M289 371q-28-49 10-76q31 39-10 76M479 402q-22-42 9-63q28 35-9 63"/></g>
+                  <g fill="#53b768" stroke="#2b7c58" stroke-width="4"><path d="M580 141q-27-48 7-69q30 38-7 69M817 139q-24-44 8-63q28 34-8 63M786 472q-27-44 6-67q30 36-6 67"/></g>
+                  <g transform="translate(526 360)"><rect x="0" y="0" width="43" height="35" rx="8" fill="#bc704e" stroke="#814857" stroke-width="5"/><path d="M8 0V-21M35 0V-21" stroke="#814857" stroke-width="6"/><path d="M14 18l7 7 11-16" stroke="#ffd65a" stroke-width="5" fill="none"/></g>
+                </svg>
+                <div class="map-fog" id="mapFog"></div>
+                <button class="location location--done location--windmill" type="button" data-location="0" aria-label="Модуль 1 - Переменные"><span class="location-pulse"></span><span class="location-marker location-marker--done"><i>✓</i></span><strong>Дом переменных</strong><small>пройдено</small></button>
+                <button class="location location--done location--lab" type="button" data-location="1" aria-label="Модуль 2 - Типы данных"><span class="location-marker location-marker--done"><i>✓</i></span><strong>Лаборатория типов</strong><small>пройдено</small></button>
+                <button class="location location--current location--workshop" type="button" data-location="2" aria-label="Модуль 3 - Циклы"><span class="location-pulse"></span><span class="location-marker location-marker--current"><i class="tiny-character">●</i></span><strong>Мастерская циклов</strong><small>сейчас здесь</small><em>+180 XP</em></button>
+                <button class="location location--available location--garden" type="button" data-location="3" aria-label="Модуль 4 - Функции"><span class="location-marker location-marker--available"><i>✦</i></span><strong>Сад функций</strong><small>доступно</small></button>
+                <button class="location location--locked location--tower" type="button" data-location="4" aria-label="Модуль 5 - Коллекции"><span class="location-marker location-marker--locked"><i>⌑</i></span><strong>Башня коллекций</strong><small>нужен уровень 9</small></button>
+                <button class="location location--boss location--castle" type="button" data-location="5" aria-label="Финальное испытание"><span class="location-marker location-marker--boss"><i>♛</i></span><strong>Маяк знаний</strong><small>босс главы</small></button>
+                <div class="map-player"><span class="player-shadow"></span><span class="player-flag">◆</span><span class="map-player-body"><i></i><b></b></span><span class="player-name">Лёша</span></div>
+                <div class="map-badge"><span>ГЛАВА 02</span><strong>Изобретатели</strong><small>42% исследовано</small></div>
+                <div class="map-hint">перетаскивай остров <b>↔</b></div>
+              </div>
+              <div class="map-footer"><span><i class="legend-shape legend-shape--green"></i> исследовано</span><span><i class="legend-shape legend-shape--purple"></i> доступно</span><span><i class="legend-shape legend-shape--lock"></i> впереди</span><button type="button" data-action="chapter-next">Следующая глава <b>→</b></button></div>
+            </section>
+            <aside class="quest-rail">
+              <section class="quest-card quest-card--daily"><div class="quest-card__top"><span class="quest-card__label">ЗАДАНИЯ СЕГОДНЯ</span><span class="quest-card__fraction">1 / 3</span></div><h3>Помоги мастеру Коду</h3><p>Зажги три фонаря на острове, пройдя короткие испытания.</p><div class="quest-steps"><span class="quest-step is-done"><i>✓</i><b></b></span><span class="quest-step is-current"><i>2</i><b></b></span><span class="quest-step"><i>3</i></span></div><div class="quest-reward"><span class="reward-coin"></span><strong>+50</strong><small>монет за все задания</small></div><button class="wide-button wide-button--orange" type="button" data-action="daily-quest">Открыть задания <b>→</b></button></section>
+              <section class="lesson-card"><div class="lesson-card__blob"></div><span class="section-overline">СЛЕДУЮЩАЯ СЕССИЯ</span><h3>Мастерская циклов</h3><div class="lesson-card__meta"><span class="lesson-teacher"><span>А</span> Анна, наставник</span><span>45 мин</span></div><div class="lesson-time"><strong>Сегодня</strong><b>16:00</b></div><button class="wide-button wide-button--violet" type="button" data-action="continue">Вернуться к уроку <b>→</b></button></section>
+              <section class="companion-card"><div class="companion-art"><span class="companion-body"></span><span class="companion-eye"></span><span class="companion-eye"></span><span class="companion-leaf"></span></div><div><span class="section-overline">ТВОЙ ПОМОЩНИК</span><h3>Пиксель скучает</h3><p>Погладь его, чтобы получить подсказку.</p><button class="text-link" type="button" data-action="pet">Погладить Пикселя <b>→</b></button></div></section>
+            </aside>
+          </div>
+        </div>
+
+        <div class="view secondary-view" id="tasksView"><div class="secondary-header"><span class="section-overline">ДОСКА ПРИКЛЮЧЕНИЙ</span><h1>Задания, которые двигают мир</h1><p>Каждое выполненное задание меняет остров и приближает тебя к маяку.</p></div><div class="task-board"><article class="big-task big-task--orange"><span class="task-ribbon">ЕЖЕДНЕВНОЕ</span><div class="task-art task-art--lantern"></div><h2>Зажги фонари</h2><p>Пройди 3 маленьких испытания на острове изобретателей.</p><div class="task-progress"><span><i style="width:33%"></i></span><b>1 / 3</b></div><button class="adventure-button adventure-button--orange" type="button" data-action="daily-quest">Продолжить <b>→</b></button></article><article class="big-task big-task--blue"><span class="task-ribbon">НАГРАДА НЕДЕЛИ</span><div class="task-art task-art--rocket"></div><h2>Построй ракету</h2><p>Заверши 5 уроков и собери двигатель для следующего острова.</p><div class="task-progress"><span><i style="width:60%"></i></span><b>3 / 5</b></div><button class="adventure-button adventure-button--blue" type="button" data-action="task-toast">Посмотреть путь <b>→</b></button></article><article class="big-task big-task--pink"><span class="task-ribbon">СЕКРЕТНАЯ ТРОПА</span><div class="task-art task-art--chest"></div><h2>Найди спрятанный сундук</h2><p>Исследуй карту и отыщи место, где растёт синее дерево.</p><div class="task-progress"><span><i style="width:0%"></i></span><b>0 / 1</b></div><button class="adventure-button adventure-button--pink" type="button" data-action="task-toast">Искать <b>→</b></button></article></div></div>
+
+        <div class="view secondary-view" id="collectionView"><div class="secondary-header"><span class="section-overline">КОЛЛЕКЦИЯ ГЕРОЯ</span><h1>Твои маленькие победы</h1><p>Значки, питомцы и находки, которые ты собрал в приключениях.</p></div><div class="collection-grid"><article class="badge-card badge-card--gold"><span class="badge-shape badge-shape--star">✦</span><h3>Первый шаг</h3><p>Открой первую локацию</p><small>получено 12 дней назад</small></article><article class="badge-card badge-card--blue"><span class="badge-shape badge-shape--book">▣</span><h3>Книжный червь</h3><p>5 уроков подряд</p><small>получено 4 дня назад</small></article><article class="badge-card badge-card--pink"><span class="badge-shape badge-shape--flame">♨</span><h3>Не гаси огонь</h3><p>Серия 7 дней</p><small>ещё 3 дня до награды</small></article><article class="badge-card badge-card--locked"><span class="badge-shape">?</span><h3>Тайна маяка</h3><p>Победи босса главы</p><small>скоро откроется</small></article></div><section class="collection-banner"><div class="collection-pet"><span></span><i></i><i></i></div><div><span class="section-overline">ПИТОМЕЦ ДНЯ</span><h2>Пиксель, хранитель идей</h2><p>Он собирает потерянные мысли и превращает их в подсказки для уроков.</p></div><button class="soft-button" type="button" data-action="pet">Позвать Пикселя</button></section></div>
+
+        <div class="view secondary-view" id="shopView"><div class="secondary-header"><span class="section-overline">ЛАВКА НА ОСТРОВЕ</span><h1>Наряди своего героя</h1><p>Все покупки условные - трать монеты и собирай свой стиль.</p></div><div class="shop-layout"><div class="shop-preview"><div class="shop-sun"></div><div class="shop-character"><span class="shop-hair"></span><span class="shop-face"><i></i><i></i><b></b></span><span class="shop-body"></span><span class="shop-scarf"></span></div><span class="shop-preview-label">Лёша · исследователь</span></div><div class="shop-items"><article class="shop-item"><span class="item-art item-art--hat"></span><div><h3>Шапка пилота</h3><p>Для будущих островов</p></div><button type="button" data-buy="hat"><span class="coin-icon"></span>120</button></article><article class="shop-item"><span class="item-art item-art--glasses"></span><div><h3>Очки мыслителя</h3><p>+10 к любопытству</p></div><button type="button" data-buy="glasses"><span class="coin-icon"></span>180</button></article><article class="shop-item"><span class="item-art item-art--pet"></span><div><h3>Мини-Пиксель</h3><p>Питомец-компаньон</p></div><button type="button" data-buy="pet"><span class="coin-icon"></span>240</button></article><article class="shop-item shop-item--locked"><span class="item-art item-art--cape"></span><div><h3>Плащ капитана</h3><p>Откроется на уровне 10</p></div><button type="button" disabled>🔒</button></article></div></div></div>
+
+        <footer class="game-footer"><span>CODEQUEST · твой мир растёт вместе с тобой</span><span><i></i> прогресс сохранён в демо</span></footer>
+      </main>
+    </div>
+
+    <div class="location-popover" id="locationPopover" aria-hidden="true"><button class="popover-close" type="button" data-action="close-popover">×</button><span class="popover-kicker" id="popoverKicker">ЛОКАЦИЯ 03</span><h2 id="popoverTitle">Мастерская циклов</h2><p id="popoverDescription">Помоги мастеру Коду настроить механизм повторений.</p><div class="popover-reward"><span class="reward-spark">✦</span><span><small>НАГРАДА</small><strong id="popoverReward">+180 XP</strong></span><span class="reward-coin"></span></div><button class="wide-button wide-button--violet" type="button" data-action="open-lesson">Войти в локацию <b>→</b></button></div>
+
+    <div class="overlay" id="lessonOverlay" aria-hidden="true">
+      <div class="lesson-modal">
+        <header class="lesson-top"><button class="back-link" type="button" data-action="close-lesson">← <span>На карту</span></button><div class="lesson-crumb">ГЛАВА 02 <b>·</b> МАСТЕРСКАЯ ЦИКЛОВ</div><div class="lesson-top__right"><span class="lesson-reward-pill">✦ +180 XP</span><button type="button" class="round-button" data-action="close-lesson" aria-label="Закрыть">×</button></div></header>
+        <div class="lesson-progress-bar"><span id="lessonProgressBar" style="width:25%"></span></div>
+        <div class="lesson-body" id="lessonBody">
+          <div class="lesson-visual"><div class="visual-cloud visual-cloud--one"></div><div class="visual-cloud visual-cloud--two"></div><div class="visual-island"></div><div class="visual-character"><span class="visual-hair"></span><span class="visual-face"><i></i><i></i><b></b></span><span class="visual-body"></span><span class="visual-arm"></span></div><div class="visual-machine"><span class="machine-top"></span><span class="machine-wheel"></span><span class="machine-light"></span></div><span class="visual-caption">Мастер Кода просит помощи</span></div>
+          <section class="lesson-reading"><span class="section-overline">МИКРО-УРОК · 03</span><h1>Циклы помогают<br /><span>не повторяться</span></h1><p class="lesson-intro">Представь, что механизм должен зажечь 5 фонарей. Можно дать ему 5 команд, а можно научить повторять одно действие.</p><div class="lesson-concept"><span class="concept-step">1</span><div><h2>Повтори действие</h2><p>Цикл <code>for</code> берёт каждое число по очереди и запускает инструкцию внутри блока.</p></div></div><div class="code-card"><div class="code-card__head"><span><i></i><i></i><i></i><b>lanterns.py</b></span><button type="button" data-action="copy-code">▣ Скопировать</button></div><pre><code><span class="code-purple">for</span> lantern <span class="code-purple">in</span> <span class="code-yellow">range</span>(<span class="code-orange">1</span>, <span class="code-orange">6</span>):
+    <span class="code-blue">light_up</span>(lantern)
+
+<span class="code-comment"># фонари зажглись один за другим</span></code></pre><div class="code-result"><span class="result-check">✓</span><span><small>РЕЗУЛЬТАТ</small><strong>Фонари 1 2 3 4 5 зажжены!</strong></span></div></div><div class="lesson-bottom"><span><b>1</b> из 3 шагов</span><button class="adventure-button adventure-button--violet" type="button" data-action="to-quiz">Проверить себя <b>→</b></button></div></section>
+        </div>
+        <div class="quiz-body" id="quizBody" hidden><div class="quiz-illustration"><div class="quiz-sun"></div><div class="quiz-island"></div><div class="quiz-character"><span></span><i></i><i></i></div><div class="quiz-question-sign">?</div></div><section class="quiz-reading"><span class="section-overline">МИКРО-ТЕСТ · 01 / 01</span><div class="quiz-dots"><i class="is-done"></i><i class="is-current"></i><i></i></div><h1>Какой номер<br /><span>зажжётся последним?</span></h1><p>Механизм получил команду:</p><div class="quiz-code"><code><span class="code-purple">for</span> n <span class="code-purple">in</span> <span class="code-yellow">range</span>(<span class="code-orange">1</span>, <span class="code-orange">4</span>)</code></div><div class="quiz-answers"><button type="button" data-answer="wrong">1 <span>первый фонарь</span></button><button type="button" data-answer="right">3 <span>третий фонарь</span></button><button type="button" data-answer="wrong">4 <span>четвёртый фонарь</span></button></div><div class="quiz-feedback" id="quizFeedback"></div><button class="adventure-button adventure-button--violet quiz-next" type="button" data-action="finish-quiz" disabled>Ответить <b>→</b></button></section></div>
+        <div class="reward-body" id="rewardBody" hidden><div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="reward-character"><div class="reward-sun"></div><div class="reward-avatar"><span class="reward-hair"></span><span class="reward-face"><i></i><i></i><b></b></span><span class="reward-body-art"></span><span class="reward-arm-art"></span></div><span class="reward-speech">Механизм работает!</span></div><section class="reward-copy"><span class="section-overline">ЛОКАЦИЯ ПРОЙДЕНА</span><h1>Ты зажёг<br /><span>все фонари!</span></h1><p>Мастер Код доволен. На острове стало светлее, а следующий путь уже виден.</p><div class="reward-numbers"><div><span class="reward-big-icon reward-big-icon--xp">✦</span><strong>+180</strong><small>опыта</small></div><div><span class="reward-big-icon reward-big-icon--coin"></span><strong>+40</strong><small>монет</small></div><div><span class="reward-big-icon reward-big-icon--map">⌖</span><strong>+7%</strong><small>карты</small></div></div><button class="adventure-button adventure-button--orange" type="button" data-action="close-lesson">Вернуться на остров <b>→</b></button></section></div>
+      </div>
+    </div>
+
+    <div class="overlay overlay--small" id="profileOverlay" aria-hidden="true"><div class="profile-modal"><button class="round-button profile-close" type="button" data-action="close-profile">×</button><div class="profile-showcase"><div class="profile-sun"></div><div class="profile-avatar"><span class="profile-hair"></span><span class="profile-face"><i></i><i></i><b></b></span><span class="profile-body-art"></span></div><span class="profile-nameplate">Лёша · исследователь</span></div><div class="profile-info"><span class="section-overline">ТВОЙ ГЕРОЙ</span><h2>Собирай стиль,<br /><span>собирай историю.</span></h2><p>Здесь появятся настройки персонажа, когда ты откроешь новые острова.</p><div class="profile-tabs"><button class="is-active" type="button">Герой</button><button type="button">Одежда</button><button type="button">Питомцы</button></div><button class="wide-button wide-button--violet" type="button" data-action="close-profile">Вернуться к приключению <b>→</b></button></div></div></div>
+    <div class="course-picker" id="coursePicker" aria-hidden="true"><span>ВЫБЕРИ МИР</span><button type="button" data-course="python"><i class="course-dot course-dot--python"></i>Остров изобретателей<small>Python</small></button><button type="button" data-course="javascript"><i class="course-dot course-dot--js"></i>Цифровой мегаполис<small>JavaScript</small></button><button type="button" data-course="scratch"><i class="course-dot course-dot--scratch"></i>Остров приключений<small>Scratch</small></button></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

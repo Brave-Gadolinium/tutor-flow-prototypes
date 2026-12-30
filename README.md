@@ -46,6 +46,10 @@ npm install
 npm run dev
 ```
 
+## Prototype collection
+
+Собранные копии UI-прототипов и общий экран переключения находятся в [`prototypes/`](prototypes/README.md). Для просмотра запустите любой статический сервер, например `npx --yes serve prototypes`, и откройте его адрес в браузере.
+
 ## Test and build
 
 ```powershell
